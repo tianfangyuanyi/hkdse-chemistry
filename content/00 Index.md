@@ -135,6 +135,9 @@ Open **[[00 By Type]]** to browse every classification dimension:
 
 ## 6. How to share this vault
 
+> [!success] Live website (Quartz + GitHub Pages)
+> **https://tianfangyuanyi.github.io/hkdse-chemistry/** — built from the `quartz-site/` folder (same notes, same `Attachments/`). Source repo: `https://github.com/tianfangyuanyi/hkdse-chemistry`. To update: copy the changed `.md` / images into `quartz-site/content/`, then `git add -A && git commit -m "update" && git push` (GitHub Actions rebuilds the site automatically).
+
 Pick the route that matches **who** you share with.
 
 ### A. With a classmate who uses Obsidian (recommended: zip)
