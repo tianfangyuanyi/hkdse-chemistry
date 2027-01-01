@@ -37,5 +37,7 @@ html = html.replace(/HKDSE Chemistry · Quick Revision/, "HKDSE Chemistry · Min
 // site wording (vault copy keeps the Obsidian wording)
 html = html.replaceAll("点击 → 在 Obsidian 打开", "点击 → 打开笔记页面")
 html = html.replaceAll("→ 正在打开 Obsidian：", "→ 正在打开页面：")
+html = html.replaceAll("→ 在 Obsidian 打开该篇 / 该书标题", "→ 打开对应的笔记页面")
+html = html.replaceAll("正在打开 Obsidian", "正在打开页面")
 writeFileSync(DST, html)
 console.log("rewritten links:", n, "size:", html.length)
