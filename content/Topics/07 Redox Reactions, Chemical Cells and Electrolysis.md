@@ -38,6 +38,38 @@ tags:
 
 ---
 
+### 1.4 Hydrogen–oxygen fuel cell
+
+![[hydrogen-oxygen-fuel-cell.png]]
+
+- Overall: 2H₂(g) + O₂(g) → 2H₂O(l) — chemical energy → electrical energy **directly** (no combustion).
+
+| Electrode | Half-equation |
+| --- | --- |
+| Anode (−), H₂ (oxidation) | 2H₂(g) + 4OH⁻(aq) → 4H₂O(l) + 4e⁻ |
+| Cathode (+), O₂ (reduction) | O₂(g) + 2H₂O(l) + 4e⁻ → 4OH⁻(aq) |
+
+| Advantages | Drawbacks |
+| --- | --- |
+| operates continuously while H₂ and O₂ are supplied | H₂ is mainly produced from fossil fuels → still fossil-fuel dependent |
+| high energy conversion efficiency | risk of leakage of flammable H₂ → explosion |
+| high energy-to-mass ratio | very expensive — electrodes made of Pt / Ni |
+| only product is water | H₂ difficult to store and transport |
+
+
+### 1.5 Secondary cells — rechargeable cells
+
+| Cell | Electrolyte | Notes |
+| --- | --- | --- |
+| Lead-acid accumulator | concentrated H₂SO₄ | Pb / PbO₂ electrodes; cars; heavy, cheap |
+| Nickel–metal hydride (NiMH) | KOH(aq) | portable devices; heavy metals to dispose |
+| Lithium-ion | Li salt in organic solvent | light, high energy density (phones, laptops, EVs); expensive, fire risk |
+
+- Rechargeable = the cell reaction is **reversible** — an external supply reverses the spontaneous redox reaction.
+
+---
+
+
 ## 2. Oxidation, reduction and oxidation numbers
 
 ### 2.1 Definitions (all four views)
@@ -197,25 +229,7 @@ Other important ones: molten NaCl → Na + Cl₂; molten MgCl₂ → Mg + Cl₂;
 
 ![[mercury-cathode-cell-electrode-reactions.png]]
 
-### 3.6 Hydrogen–oxygen fuel cell
-
-![[hydrogen-oxygen-fuel-cell.png]]
-
-- Overall: 2H₂(g) + O₂(g) → 2H₂O(l) — chemical energy → electrical energy **directly** (no combustion).
-
-| Electrode | Half-equation |
-| --- | --- |
-| Anode (−), H₂ (oxidation) | 2H₂(g) + 4OH⁻(aq) → 4H₂O(l) + 4e⁻ |
-| Cathode (+), O₂ (reduction) | O₂(g) + 2H₂O(l) + 4e⁻ → 4OH⁻(aq) |
-
-| Advantages | Drawbacks |
-| --- | --- |
-| operates continuously while H₂ and O₂ are supplied | H₂ is mainly produced from fossil fuels → still fossil-fuel dependent |
-| high energy conversion efficiency | risk of leakage of flammable H₂ → explosion |
-| high energy-to-mass ratio | very expensive — electrodes made of Pt / Ni |
-| only product is water | H₂ difficult to store and transport |
-
-### 3.7 Electroplating
+### 3.6 Electroplating
 
 - The mass of the anode **decreases**; the mass of the object **increases**; concentration of the electrolyte stays roughly constant (CuSO₄ with Cu electrodes).
 - Purpose: decoration (silver/gold), corrosion resistance (chrome/nickel), hardness, conductivity.
@@ -223,7 +237,7 @@ Other important ones: molten NaCl → Na + Cl₂; molten MgCl₂ → Mg + Cl₂;
 ![[electroplating-silver-key.png]]
 *Silver-plating a key: key = **cathode** (−), pure silver = **anode** (+), electrolyte KAg(CN)₂.*
 
-### 3.8 Electroplating — the practical details
+### 3.7 Electroplating — the practical details
 
 - **Remove greasy dirt** first (degreasing): grease **hinders electrical conductivity** and the **deposition** of metal.
 - **Glass / plastic** objects: coat the surface with a layer of **powdered graphite** (to make it conducting), then electroplate metal onto it.
@@ -231,7 +245,7 @@ Other important ones: molten NaCl → Na + Cl₂; molten MgCl₂ → Mg + Cl₂;
 - Silver plating uses a **cyanide complex electrolyte, KAg(CN)₂** — cyanide keeps [Ag⁺] low so the coating is smooth and even.
 - **Ni(OH)₂ is carcinogenic** — nickel–cadmium / NiMH batteries must be recycled, not dumped.
 
-### 3.9 Environmental impact of the electroplating industry
+### 3.8 Environmental impact of the electroplating industry
 
 | Pollutant | Treatment |
 | --- | --- |
@@ -242,7 +256,7 @@ Other important ones: molten NaCl → Na + Cl₂; molten MgCl₂ → Mg + Cl₂;
 | Cr₂O₇²⁻ | 1. reduce with sodium sulphite in acid: Cr₂O₇²⁻ + 3SO₃²⁻ + 8H⁺ → 2Cr³⁺ + 3SO₄²⁻ + 4H₂O; 2. add NaOH → Cr³⁺ + 3OH⁻ → Cr(OH)₃(s) |
 | Cyanides (e.g. KAg(CN)₂ electrolyte) | **highly toxic**; acid + CN⁻ → HCN(g) (lethal) — never acidify cyanide waste; destroy or avoid cyanide electrolytes |
 
-### 3.10 Applications of electrolysis
+### 3.9 Applications of electrolysis
 
 1. **Electroplating** (copper, silver, chrome, nickel).
 2. **Extraction of reactive metals** (Al, Mg, Na, Ca).
@@ -250,18 +264,6 @@ Other important ones: molten NaCl → Na + Cl₂; molten MgCl₂ → Mg + Cl₂;
 4. **Anodising** of aluminium — thickens the protective Al₂O₃ layer for better corrosion resistance.
 
 ![[uses-of-electrolysis-of-sea-water.png]]
-
-### 3.11 Secondary cells — rechargeable cells
-
-| Cell | Electrolyte | Notes |
-| --- | --- | --- |
-| Lead-acid accumulator | concentrated H₂SO₄ | Pb / PbO₂ electrodes; cars; heavy, cheap |
-| Nickel–metal hydride (NiMH) | KOH(aq) | portable devices; heavy metals to dispose |
-| Lithium-ion | Li salt in organic solvent | light, high energy density (phones, laptops, EVs); expensive, fire risk |
-
-- Rechargeable = the cell reaction is **reversible** — an external supply reverses the spontaneous redox reaction.
-
----
 
 ## 4. Traps
 
