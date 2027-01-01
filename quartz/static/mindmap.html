@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKDSE Chemistry · Mind Map</title>
+<style>
+  :root{
+    --bg:#f7f7f4; --ink:#1f2937; --muted:#6b7280; --line:#d8dbe0; --paper:#ffffff;
+    --accent:#4f46e5; --bar:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    font-family: system-ui, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    background:var(--bg); color:var(--ink); overflow:hidden; display:flex; flex-direction:column;
+  }
+  header{
+    display:flex; align-items:center; gap:10px; padding:10px 16px; background:var(--bar);
+    border-bottom:1px solid var(--line); flex-wrap:wrap; z-index:5;
+  }
+  header h1{font-size:15px; margin:0; font-weight:700; letter-spacing:.2px; white-space:nowrap}
+  header h1 small{font-weight:500; color:var(--muted); font-size:12px; margin-left:6px}
+  .spacer{flex:1}
+  .search{position:relative}
+  .search input{
+    width:210px; height:30px; border:1px solid var(--line); border-radius:8px; padding:0 10px 0 28px;
+    font-size:13px; outline:none; background:#fbfbfa; color:var(--ink);
+  }
+  .search input:focus{border-color:#a5b4fc; box-shadow:0 0 0 3px rgba(99,102,241,.15); background:#fff}
+  .search svg{position:absolute; left:8px; top:7px; width:15px; height:15px; stroke:var(--muted); fill:none; stroke-width:2}
+  .search .count{position:absolute; right:8px; top:6px; font-size:11px; color:var(--muted)}
+  button{
+    height:30px; padding:0 11px; font-size:12.5px; border:1px solid var(--line); background:#fff; color:var(--ink);
+    border-radius:8px; cursor:pointer; white-space:nowrap; transition:background .15s, border-color .15s;
+  }
+  button:hover{background:#f1f2f6; border-color:#c3c8d2}
+  button.primary{background:#eef2ff; border-color:#c7d2fe; color:#3730a3}
+  button.primary:hover{background:#e0e7ff}
+  #wrap{position:relative; flex:1; min-height:0}
+  svg#svg{width:100%; height:100%; display:block; cursor:grab; user-select:none}
+  svg#svg.dragging{cursor:grabbing}
+  .edge{fill:none; stroke-linecap:round; opacity:.55; stroke-width:1.7}
+  .node{cursor:pointer}
+  .node rect.box{transition:filter .12s}
+  .node:hover rect.box{filter:drop-shadow(0 2px 5px rgba(15,23,42,.22))}
+  .node.no-link{cursor:default}
+  .node text{pointer-events:none; user-select:none}
+  .badge{cursor:pointer}
+  .badge circle{fill:#fff; stroke-width:1.4}
+  .badge text{font-size:12px; font-weight:700; pointer-events:none}
+  .badge:hover circle{fill:#f1f5ff}
+  .node.dim{opacity:.15}
+  .node.match rect.box{stroke:#f59e0b !important; stroke-width:2.6 !important; filter:drop-shadow(0 0 6px rgba(245,158,11,.65))}
+  footer{
+    display:flex; align-items:center; gap:14px; padding:7px 16px; font-size:12px; color:var(--muted);
+    background:var(--bar); border-top:1px solid var(--line); flex-wrap:wrap;
+  }
+  footer b{color:var(--ink); font-weight:600}
+  #toast{
+    position:absolute; left:50%; bottom:16px; transform:translate(-50%, 20px); opacity:0; pointer-events:none;
+    background:#111827; color:#fff; font-size:12.5px; padding:8px 14px; border-radius:999px;
+    transition:all .22s ease; max-width:90%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; z-index:6;
+  }
+  #toast.show{opacity:.94; transform:translate(-50%, 0)}
+  #toast a{color:#a5b4fc; margin-left:8px}
+  .legend{
+    position:absolute; right:14px; top:12px; background:rgba(255,255,255,.9); border:1px solid var(--line);
+    border-radius:10px; padding:8px 10px; font-size:11.5px; color:var(--muted); line-height:1.65; backdrop-filter:blur(3px);
+  }
+  .legend i{display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; vertical-align:middle}
+</style>
+</head>
+<body>
+<header>
+  <h1>HKDSE Chemistry · 脑图 <small>点节点 → 打开 Obsidian 对应笔记/小节</small></h1>
+  <div class="spacer"></div>
+  <div class="search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="搜索小节 / 关键词…" autocomplete="off">
+    <span class="count" id="qcount"></span>
+  </div>
+  <button id="btnAll" class="primary">全部展开</button>
+  <button id="btnNone">只看课题</button>
+  <button id="btnFit">适应窗口</button>
+  <button id="btnIn" title="放大">＋</button>
+  <button id="btnOut" title="缩小">－</button>
+</header>
+<div id="wrap">
+  <svg id="svg" xmlns="http://www.w3.org/2000/svg"><g id="viewport"></g></svg>
+  <div class="legend">
+    <div><i style="background:#1f2937"></i>中心主题</div>
+    <div><i style="background:#2f7fd4"></i>13 个分支（12 课题 + Toolkit）</div>
+    <div><i style="background:#c99a06"></i>小节（## 标题）</div>
+    <div><i style="background:#9ca3af"></i>子小节（### 标题）</div>
+  </div>
+  <div id="toast"></div>
+</div>
+<footer>
+  <span><b>单击节点文字</b> → 在 Obsidian 打开该篇 / 该书标题</span>
+  <span><b>点节点外缘的 ＋ / －</b> → 展开 / 收起子节点</span>
+  <span><b>滚轮</b> 缩放 · <b>拖拽</b> 平移 · <b>双击空白</b> 适应窗口</span>
+</footer>
+<script>
+const TREE = {"t": "HKDSE Chemistry · Mind Map", "h": "", "c": [{"t": "01 · Planet Earth", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth", "c": [{"t": "1. Matter — definitions and changes", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#1-matter--definitions-and-changes", "c": [{"t": "1.1 Matter, element, compound, mixture", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#11-matter-element-compound-mixture", "c": []}, {"t": "1.2 Atoms, isotopes and relative atomic mass", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#12-atoms-isotopes-and-relative-atomic-mass", "c": []}, {"t": "1.3 Physical vs chemical", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#13-physical-vs-chemical", "c": []}]}, {"t": "2. Changes of state", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#2-changes-of-state", "c": []}, {"t": "3. Air", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#3-air", "c": [{"t": "3.1 Composition of clean, dry air (by volume)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#31-composition-of-clean-dry-air-by-volume", "c": []}, {"t": "3.2 Separation of liquid air — fractional distillation", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#32-separation-of-liquid-air--fractional-distillation", "c": []}, {"t": "3.3 Gas tests you must know (mini version)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#33-gas-tests-you-must-know-mini-version", "c": []}, {"t": "3.4 Tests for water", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#34-tests-for-water", "c": []}, {"t": "3.5 Air pollution", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#35-air-pollution", "c": []}]}, {"t": "4. Sea water and separation methods", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#4-sea-water-and-separation-methods", "c": [{"t": "4.1 Sea water", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#41-sea-water", "c": []}, {"t": "4.2 Getting pure water and pure salt", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#42-getting-pure-water-and-pure-salt", "c": []}, {"t": "4.3 Crystallisation — two routes", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#43-crystallisation--two-routes", "c": []}, {"t": "4.4 Water treatment (brief)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#44-water-treatment-brief", "c": []}]}, {"t": "5. Rocks and minerals — the chemistry of calcium", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#5-rocks-and-minerals--the-chemistry-of-calcium", "c": [{"t": "5.1 Where the elements are (Earth's crust)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#51-where-the-elements-are-earths-crust", "c": []}, {"t": "5.2 The limestone family", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#52-the-limestone-family", "c": []}, {"t": "5.3 Uses", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#53-uses", "c": []}, {"t": "5.4 Thermal decomposition of other carbonates", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#54-thermal-decomposition-of-other-carbonates", "c": []}, {"t": "5.5 Test for carbonate", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#55-test-for-carbonate", "c": []}]}, {"t": "6. Hazard labels · reactions to remember", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#6-hazard-labels--reactions-to-remember", "c": [{"t": "6.1 Hazard warning labels — typical substances", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#61-hazard-warning-labels--typical-substances", "c": []}, {"t": "6.2 Reactions to remember", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#62-reactions-to-remember", "c": []}]}, {"t": "7. Traps", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/01-Planet-Earth#7-traps", "c": []}]}, {"t": "02 · Microscopic World I", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/02-Microscopic-World-I", "c": [{"t": "1. Atoms", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/02-Microscopic-World-I#1-atoms", "c": [{"t": "1.1 Atomic structure — extra facts", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/02-Microscopic-World-I#11-atomic-structure--extra-facts", "c": []}, {"t": "1.2 Relative atomic mass (Aᵣ)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/02-Microscopic-World-I#12-relative-atomic-mass-aᵣ", "c": []}, {"t": "1.3 Ions you must know", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/02-Microscopic-World-I#13-ions-you-must-know", "c": []}, {"t": "1.4 Colours of ions in aqueous solution", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/02-Microscopic-World-I#14-colours-of-ions-in-aqueous-solution", "c": []}, {"t": "1.5 The halogens — colours and physical states", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/02-Microscopic-World-I#15-the-halogens--colours-and-physical-states", "c": []}]}, {"t": "2. Chemical bonding", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/02-Microscopic-World-I#2-chemical-bonding", "c": [{"t": "2.1 Bonding definitions", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/02-Microscopic-World-I#21-bonding-definitions", "c": []}, {"t": "2.2 Formation of ionic bond — sodium + chlorine", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/02-Microscopic-World-I#22-formation-of-ionic-bond--sodium--chlorine", "c": []}, {"t": "2.3 Formation of covalent bond — hydrogen", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/02-Microscopic-World-I#23-formation-of-covalent-bond--hydrogen", "c": []}, {"t": "2.4 Dative covalent bond — hydronium ion H₃O⁺", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/02-Microscopic-World-I#24-dative-covalent-bond--hydronium-ion-ho", "c": []}, {"t": "2.5 Evidence: ion migration in electrolysis", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/02-Microscopic-World-I#25-evidence-ion-migration-in-electrolysis", "c": []}]}, {"t": "3. Structures and properties", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/02-Microscopic-World-I#3-structures-and-properties", "c": [{"t": "3.1 Simple molecular vs giant covalent", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/02-Microscopic-World-I#31-simple-molecular-vs-giant-covalent", "c": []}, {"t": "3.2 Diamond and graphite", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/02-Microscopic-World-I#32-diamond-and-graphite", "c": []}, {"t": "3.3 Metallic bonding", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/02-Microscopic-World-I#33-metallic-bonding", "c": []}, {"t": "3.4 Sodium chloride and caesium chloride — ionic structures", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/02-Microscopic-World-I#34-sodium-chloride-and-caesium-chloride--ionic-structures", "c": []}, {"t": "3.5 Explaining structure → properties: wording rules", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/02-Microscopic-World-I#35-explaining-structure--properties-wording-rules", "c": []}, {"t": "3.6 Exam-ready explanation sentences", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/02-Microscopic-World-I#36-exam-ready-explanation-sentences", "c": []}]}, {"t": "4. Traps", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/02-Microscopic-World-I#4-traps", "c": []}]}, {"t": "03 · Metals", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals", "c": [{"t": "1. Occurrence and extraction of metals", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#1-occurrence-and-extraction-of-metals", "c": [{"t": "1.1 Ores you should recognise", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#11-ores-you-should-recognise", "c": []}, {"t": "1.2 Ores — names and mnemonics", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#12-ores--names-and-mnemonics", "c": []}, {"t": "1.3 Method follows reactivity", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#13-method-follows-reactivity", "c": []}, {"t": "1.4 Methods of extraction — summary", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#14-methods-of-extraction--summary", "c": []}, {"t": "1.5 Iron in the blast furnace", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#15-iron-in-the-blast-furnace", "c": []}, {"t": "1.6 Aluminium — electrolysis", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#16-aluminium--electrolysis", "c": []}, {"t": "1.7 Metals from sulfide ores — roasting (extension)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#17-metals-from-sulfide-ores--roasting-extension", "c": []}, {"t": "1.8 Lead from galena", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#18-lead-from-galena", "c": []}, {"t": "1.9 Occurrence and extraction — extra points", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#19-occurrence-and-extraction--extra-points", "c": []}]}, {"t": "2. Reactivity of metals", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#2-reactivity-of-metals", "c": [{"t": "2.1 The reactivity series", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#21-the-reactivity-series", "c": []}, {"t": "2.2 Reactions with oxygen (on heating / burning)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#22-reactions-with-oxygen-on-heating--burning", "c": []}, {"t": "2.3 Reactions with water and steam", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#23-reactions-with-water-and-steam", "c": []}, {"t": "2.4 Collecting hydrogen", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#24-collecting-hydrogen", "c": []}, {"t": "2.5 Reactions with dilute hydrochloric / sulphuric acid", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#25-reactions-with-dilute-hydrochloric--sulphuric-acid", "c": []}, {"t": "2.6 Displacement reactions", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#26-displacement-reactions", "c": []}, {"t": "2.7 Uses of the reactivity series", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#27-uses-of-the-reactivity-series", "c": []}, {"t": "2.8 Uses of metals (property → use)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#28-uses-of-metals-property--use", "c": []}, {"t": "2.9 Flame test — identifying metal ions", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#29-flame-test--identifying-metal-ions", "c": []}]}, {"t": "3. Reacting masses — the mole", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#3-reacting-masses--the-mole", "c": [{"t": "3.1 The mole and its four roads", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#31-the-mole-and-its-four-roads", "c": []}, {"t": "3.2 Percentage by mass of an element", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#32-percentage-by-mass-of-an-element", "c": []}, {"t": "3.3 Empirical formula (EF) and molecular formula (MF)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#33-empirical-formula-ef-and-molecular-formula-mf", "c": []}, {"t": "3.4 Stoichiometry — the 4-step method", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#34-stoichiometry--the-4-step-method", "c": []}, {"t": "3.5 Yield and purity", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#35-yield-and-purity", "c": []}]}, {"t": "4. Corrosion of metals and protection", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#4-corrosion-of-metals-and-protection", "c": [{"t": "4.1 Rusting of iron", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#41-rusting-of-iron", "c": []}, {"t": "4.2 Rusting — the chemistry in equations", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#42-rusting--the-chemistry-in-equations", "c": []}, {"t": "4.3 Factors that speed up rusting", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#43-factors-that-speed-up-rusting", "c": []}, {"t": "4.4 The classic experiment — what each tube shows", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#44-the-classic-experiment--what-each-tube-shows", "c": []}, {"t": "4.5 Methods of rust prevention", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#45-methods-of-rust-prevention", "c": []}, {"t": "4.6 Anodisation of aluminium", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#46-anodisation-of-aluminium", "c": []}]}, {"t": "5. Must-memorise", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#5-must-memorise", "c": []}, {"t": "6. Worked example (full)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#6-worked-example-full", "c": []}, {"t": "7. Traps", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#7-traps", "c": []}, {"t": "8. Self-check", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/03-Metals#8-self-check", "c": []}]}, {"t": "04 · Acids and Bases", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases", "c": [{"t": "1. Acids, bases and alkalis", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#1-acids-bases-and-alkalis", "c": [{"t": "1.1 Definitions", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#11-definitions", "c": []}, {"t": "1.2 Common acids and alkalis", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#12-common-acids-and-alkalis", "c": []}, {"t": "1.3 Indicators", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#13-indicators", "c": []}, {"t": "1.4 pH", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#14-ph", "c": []}, {"t": "1.5 Acids and alkalis in daily life", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#15-acids-and-alkalis-in-daily-life", "c": []}, {"t": "1.6 Dilution and weak acids", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#16-dilution-and-weak-acids", "c": []}, {"t": "1.7 Indicators and pH measurement", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#17-indicators-and-ph-measurement", "c": []}, {"t": "1.8 Concentrated acids — properties *and* which one to use as a drying agent", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#18-concentrated-acids--properties-and-which-one-to-use-as-a-drying-agent", "c": []}]}, {"t": "2. Reactions of acids and alkalis", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#2-reactions-of-acids-and-alkalis", "c": [{"t": "2.1 Acids", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#21-acids", "c": []}, {"t": "2.2 Alkalis", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#22-alkalis", "c": []}]}, {"t": "3. Salts and their preparation", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#3-salts-and-their-preparation", "c": [{"t": "3.1 Three routes to a salt", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#31-three-routes-to-a-salt", "c": []}, {"t": "3.2 Solubility — what \"soluble\" includes", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#32-solubility--what-soluble-includes", "c": []}, {"t": "3.3 Preparing a soluble salt — insoluble base + acid", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#33-preparing-a-soluble-salt--insoluble-base--acid", "c": []}, {"t": "3.4 Preparing a soluble salt — titration route", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#34-preparing-a-soluble-salt--titration-route", "c": []}, {"t": "3.5 Preparing a soluble salt by titration (Na⁺ / K⁺ / NH₄⁺ salt)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#35-preparing-a-soluble-salt-by-titration-na--k--nh-salt", "c": []}, {"t": "3.6 Preparing an insoluble salt — precipitation", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#36-preparing-an-insoluble-salt--precipitation", "c": []}, {"t": "3.7 Drying for water", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#37-drying-for-water", "c": []}, {"t": "3.8 Preparing a standard solution — the marks are in the details", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#38-preparing-a-standard-solution--the-marks-are-in-the-details", "c": []}]}, {"t": "4. Titration", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#4-titration", "c": [{"t": "4.1 Titration procedure — the steps", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#41-titration-procedure--the-steps", "c": []}, {"t": "4.2 Choosing the indicator", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#42-choosing-the-indicator", "c": []}, {"t": "4.3 Hazard and technique points", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#43-hazard-and-technique-points", "c": []}, {"t": "4.4 Titration curve — describe it in 3 parts", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#44-titration-curve--describe-it-in-3-parts", "c": []}, {"t": "4.5 Temperature–volume curve for neutralisation", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#45-temperaturevolume-curve-for-neutralisation", "c": []}]}, {"t": "5. Precipitation and tests for ions", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#5-precipitation-and-tests-for-ions", "c": [{"t": "5.1 Reactions with excess NaOH(aq) and excess NH₃(aq)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#51-reactions-with-excess-naohaq-and-excess-nhaq", "c": []}, {"t": "5.2 Hydroxide precipitates — colours and equations", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#52-hydroxide-precipitates--colours-and-equations", "c": []}, {"t": "5.3 Test for halide ions — silver nitrate", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#53-test-for-halide-ions--silver-nitrate", "c": []}, {"t": "5.4 Tests for other anions and NH₄⁺", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#54-tests-for-other-anions-and-nh", "c": []}]}, {"t": "6. Traps", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/04-Acids-and-Bases#6-traps", "c": []}]}, {"t": "05 · Fossil Fuels and Carbon Compounds", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/05-Fossil-Fuels-and-Carbon-Compounds", "c": [{"t": "1. Fossil fuels", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/05-Fossil-Fuels-and-Carbon-Compounds#1-fossil-fuels", "c": [{"t": "1.1 The three fuels", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/05-Fossil-Fuels-and-Carbon-Compounds#11-the-three-fuels", "c": []}, {"t": "1.2 Fossil fuels — formation and composition", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/05-Fossil-Fuels-and-Carbon-Compounds#12-fossil-fuels--formation-and-composition", "c": []}, {"t": "1.3 Petroleum — fractional distillation", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/05-Fossil-Fuels-and-Carbon-Compounds#13-petroleum--fractional-distillation", "c": []}, {"t": "1.4 Petroleum fractions — carbon range and uses", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/05-Fossil-Fuels-and-Carbon-Compounds#14-petroleum-fractions--carbon-range-and-uses", "c": []}, {"t": "1.5 Fractional distillation of petroleum — column and lab version", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/05-Fossil-Fuels-and-Carbon-Compounds#15-fractional-distillation-of-petroleum--column-and-lab-version", "c": []}, {"t": "1.6 Cracking", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/05-Fossil-Fuels-and-Carbon-Compounds#16-cracking", "c": []}, {"t": "1.7 Cracking in the lab — precautions", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/05-Fossil-Fuels-and-Carbon-Compounds#17-cracking-in-the-lab--precautions", "c": []}, {"t": "1.8 Alternative fuels", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/05-Fossil-Fuels-and-Carbon-Compounds#18-alternative-fuels", "c": []}]}, {"t": "2. Homologous series and naming", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/05-Fossil-Fuels-and-Carbon-Compounds#2-homologous-series-and-naming", "c": [{"t": "2.1 Homologous series — master table", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/05-Fossil-Fuels-and-Carbon-Compounds#21-homologous-series--master-table", "c": []}, {"t": "2.2 Alkanes and alkenes", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/05-Fossil-Fuels-and-Carbon-Compounds#22-alkanes-and-alkenes", "c": []}, {"t": "2.3 Naming (IUPAC basics)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/05-Fossil-Fuels-and-Carbon-Compounds#23-naming-iupac-basics", "c": []}]}, {"t": "3. Alkanes and alkenes — reactions", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/05-Fossil-Fuels-and-Carbon-Compounds#3-alkanes-and-alkenes--reactions", "c": [{"t": "3.1 Combustion", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/05-Fossil-Fuels-and-Carbon-Compounds#31-combustion", "c": []}, {"t": "3.2 Alkane substitution — details", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/05-Fossil-Fuels-and-Carbon-Compounds#32-alkane-substitution--details", "c": []}, {"t": "3.3 Alkenes — oxidation by acidified KMnO₄", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/05-Fossil-Fuels-and-Carbon-Compounds#33-alkenes--oxidation-by-acidified-kmno", "c": []}, {"t": "3.4 Distinguishing alkanes from alkenes", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/05-Fossil-Fuels-and-Carbon-Compounds#34-distinguishing-alkanes-from-alkenes", "c": []}, {"t": "3.5 Alkenes — extra points", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/05-Fossil-Fuels-and-Carbon-Compounds#35-alkenes--extra-points", "c": []}]}, {"t": "4. Addition polymerisation", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/05-Fossil-Fuels-and-Carbon-Compounds#4-addition-polymerisation", "c": [{"t": "4.1 Addition polymers you must know", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/05-Fossil-Fuels-and-Carbon-Compounds#41-addition-polymers-you-must-know", "c": []}, {"t": "4.2 Polymers — extra points", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/05-Fossil-Fuels-and-Carbon-Compounds#42-polymers--extra-points", "c": []}]}, {"t": "5. Worked example", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/05-Fossil-Fuels-and-Carbon-Compounds#5-worked-example", "c": []}, {"t": "6. Traps", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/05-Fossil-Fuels-and-Carbon-Compounds#6-traps", "c": []}]}, {"t": "06 · Microscopic World II", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/06-Microscopic-World-II", "c": [{"t": "1. Molecular shapes (VSEPR)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/06-Microscopic-World-II#1-molecular-shapes-vsepr", "c": [{"t": "1.1 Shape table — count the electron pairs", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/06-Microscopic-World-II#11-shape-table--count-the-electron-pairs", "c": []}, {"t": "1.2 Shapes — exam wording and habits", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/06-Microscopic-World-II#12-shapes--exam-wording-and-habits", "c": []}]}, {"t": "2. Polarity", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/06-Microscopic-World-II#2-polarity", "c": [{"t": "2.1 Electronegativity and polar bonds", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/06-Microscopic-World-II#21-electronegativity-and-polar-bonds", "c": []}, {"t": "2.2 Electronegativity and polar bonds — extras", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/06-Microscopic-World-II#22-electronegativity-and-polar-bonds--extras", "c": []}, {"t": "2.3 Polar bonds ≠ polar molecule", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/06-Microscopic-World-II#23-polar-bonds--polar-molecule", "c": []}]}, {"t": "3. Intermolecular forces", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/06-Microscopic-World-II#3-intermolecular-forces", "c": [{"t": "3.1 Hydrogen bonding — the small print", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/06-Microscopic-World-II#31-hydrogen-bonding--the-small-print", "c": []}]}, {"t": "4. Consequences and explanations", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/06-Microscopic-World-II#4-consequences-and-explanations", "c": [{"t": "4.1 Ice is less dense than water", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/06-Microscopic-World-II#41-ice-is-less-dense-than-water", "c": []}, {"t": "4.2 Ice — the open structure", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/06-Microscopic-World-II#42-ice--the-open-structure", "c": []}, {"t": "4.3 Explanation templates (memorise the wording)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/06-Microscopic-World-II#43-explanation-templates-memorise-the-wording", "c": []}]}, {"t": "5. Traps", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/06-Microscopic-World-II#5-traps", "c": []}]}, {"t": "07 · Redox Reactions, Chemical Cells and Electrolysis", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis", "c": [{"t": "1. Chemical cells", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#1-chemical-cells", "c": [{"t": "1.1 How electric cell works — Zn | Cu example (electrolyte: dilute H₂SO₄)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#11-how-electric-cell-works--zn--cu-example-electrolyte-dilute-hso", "c": []}, {"t": "1.2 Voltage", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#12-voltage", "c": []}, {"t": "1.3 Chemical cells — extra points", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#13-chemical-cells--extra-points", "c": []}]}, {"t": "2. Oxidation, reduction and oxidation numbers", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#2-oxidation-reduction-and-oxidation-numbers", "c": [{"t": "2.1 Definitions (all four views)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#21-definitions-all-four-views", "c": []}, {"t": "2.2 Half-equations — balancing in acidic medium", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#22-half-equations--balancing-in-acidic-medium", "c": []}, {"t": "2.3 Oxidising agents — nitric acid", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#23-oxidising-agents--nitric-acid", "c": []}, {"t": "2.4 Concentrated sulphuric acid as an oxidising agent", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#24-concentrated-sulphuric-acid-as-an-oxidising-agent", "c": []}, {"t": "2.5 Sulphur dioxide as a reducing agent", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#25-sulphur-dioxide-as-a-reducing-agent", "c": []}, {"t": "2.6 The electrochemical series", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#26-the-electrochemical-series", "c": []}, {"t": "2.7 Disproportionation — refined definition", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#27-disproportionation--refined-definition", "c": []}]}, {"t": "3. Electrolysis", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#3-electrolysis", "c": [{"t": "3.1 Principles", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#31-principles", "c": [{"t": "3.1.1 Definition", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#311-definition", "c": []}]}, {"t": "3.2 The five electrolysis systems you must know", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#32-the-five-electrolysis-systems-you-must-know", "c": []}, {"t": "3.3 Preferential discharge (aqueous solutions)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#33-preferential-discharge-aqueous-solutions", "c": []}, {"t": "3.4 Electrolysis — extra points", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#34-electrolysis--extra-points", "c": []}, {"t": "3.5 Industrial electrolysis — brine with a mercury cathode", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#35-industrial-electrolysis--brine-with-a-mercury-cathode", "c": []}, {"t": "3.6 Hydrogen–oxygen fuel cell", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#36-hydrogenoxygen-fuel-cell", "c": []}, {"t": "3.7 Electroplating", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#37-electroplating", "c": []}, {"t": "3.8 Electroplating — the practical details", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#38-electroplating--the-practical-details", "c": []}, {"t": "3.9 Environmental impact of the electroplating industry", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#39-environmental-impact-of-the-electroplating-industry", "c": []}, {"t": "3.10 Applications of electrolysis", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#310-applications-of-electrolysis", "c": []}, {"t": "3.11 Secondary cells — rechargeable cells", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#311-secondary-cells--rechargeable-cells", "c": []}]}, {"t": "4. Traps", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/07-Redox-Reactions,-Chemical-Cells-and-Electrolysis#4-traps", "c": []}]}, {"t": "08 · Chemical Reactions and Energy", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/08-Chemical-Reactions-and-Energy", "c": [{"t": "1. Energy changes in reactions", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/08-Chemical-Reactions-and-Energy#1-energy-changes-in-reactions", "c": [{"t": "1.1 Exothermic vs endothermic", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/08-Chemical-Reactions-and-Energy#11-exothermic-vs-endothermic", "c": []}, {"t": "1.2 Energy level diagrams (draw them properly)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/08-Chemical-Reactions-and-Energy#12-energy-level-diagrams-draw-them-properly", "c": []}]}, {"t": "2. Standard enthalpy changes — definitions", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/08-Chemical-Reactions-and-Energy#2-standard-enthalpy-changes--definitions", "c": [{"t": "2.1 Typical values (question papers give these too)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/08-Chemical-Reactions-and-Energy#21-typical-values-question-papers-give-these-too", "c": []}]}, {"t": "3. Calorimetry — measuring ΔH in the lab", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/08-Chemical-Reactions-and-Energy#3-calorimetry--measuring-δh-in-the-lab", "c": [{"t": "3.1 General formula", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/08-Chemical-Reactions-and-Energy#31-general-formula", "c": []}, {"t": "3.2 Neutralisation — polystyrene cup", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/08-Chemical-Reactions-and-Energy#32-neutralisation--polystyrene-cup", "c": []}, {"t": "3.3 Enthalpy of combustion — spirit burner", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/08-Chemical-Reactions-and-Energy#33-enthalpy-of-combustion--spirit-burner", "c": []}]}, {"t": "4. Hess's law", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/08-Chemical-Reactions-and-Energy#4-hesss-law", "c": [{"t": "4.1 Using enthalpies of formation", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/08-Chemical-Reactions-and-Energy#41-using-enthalpies-of-formation", "c": []}, {"t": "4.2 Using enthalpies of combustion", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/08-Chemical-Reactions-and-Energy#42-using-enthalpies-of-combustion", "c": []}, {"t": "4.3 Rules for drawing cycles", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/08-Chemical-Reactions-and-Energy#43-rules-for-drawing-cycles", "c": []}]}, {"t": "5. Must-memorise", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/08-Chemical-Reactions-and-Energy#5-must-memorise", "c": []}, {"t": "6. Traps", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/08-Chemical-Reactions-and-Energy#6-traps", "c": []}, {"t": "7. Self-check", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/08-Chemical-Reactions-and-Energy#7-self-check", "c": []}]}, {"t": "09 · Rate of Reaction", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/09-Rate-of-Reaction", "c": [{"t": "1. What is rate?", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/09-Rate-of-Reaction#1-what-is-rate", "c": [{"t": "1.1 Reading a rate graph (volume of gas vs time)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/09-Rate-of-Reaction#11-reading-a-rate-graph-volume-of-gas-vs-time", "c": []}]}, {"t": "2. Measuring the rate — the standard experiments", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/09-Rate-of-Reaction#2-measuring-the-rate--the-standard-experiments", "c": []}, {"t": "3. Factors affecting rate — collision theory", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/09-Rate-of-Reaction#3-factors-affecting-rate--collision-theory", "c": []}, {"t": "4. Maxwell–Boltzmann distribution", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/09-Rate-of-Reaction#4-maxwellboltzmann-distribution", "c": []}, {"t": "5. Catalysts", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/09-Rate-of-Reaction#5-catalysts", "c": []}, {"t": "6. Must-memorise", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/09-Rate-of-Reaction#6-must-memorise", "c": []}, {"t": "7. Worked example", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/09-Rate-of-Reaction#7-worked-example", "c": []}, {"t": "8. Traps", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/09-Rate-of-Reaction#8-traps", "c": []}, {"t": "9. Self-check", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/09-Rate-of-Reaction#9-self-check", "c": []}]}, {"t": "10 · Chemical Equilibrium", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/10-Chemical-Equilibrium", "c": [{"t": "1. Reversible reactions and dynamic equilibrium", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/10-Chemical-Equilibrium#1-reversible-reactions-and-dynamic-equilibrium", "c": [{"t": "1.1 Reversible reactions", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/10-Chemical-Equilibrium#11-reversible-reactions", "c": []}, {"t": "1.2 Dynamic equilibrium — definition and features", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/10-Chemical-Equilibrium#12-dynamic-equilibrium--definition-and-features", "c": []}]}, {"t": "2. The equilibrium constant Kc", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/10-Chemical-Equilibrium#2-the-equilibrium-constant-kc", "c": [{"t": "2.1 Writing the expression", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/10-Chemical-Equilibrium#21-writing-the-expression", "c": []}, {"t": "2.2 What Kc tells you", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/10-Chemical-Equilibrium#22-what-kc-tells-you", "c": []}, {"t": "2.3 ICE table calculations", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/10-Chemical-Equilibrium#23-ice-table-calculations", "c": []}]}, {"t": "3. Le Chatelier's principle", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/10-Chemical-Equilibrium#3-le-chateliers-principle", "c": [{"t": "3.1 Concentration", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/10-Chemical-Equilibrium#31-concentration", "c": []}, {"t": "3.2 Pressure / volume (gaseous equilibria only!)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/10-Chemical-Equilibrium#32-pressure--volume-gaseous-equilibria-only", "c": []}, {"t": "3.3 Temperature", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/10-Chemical-Equilibrium#33-temperature", "c": []}, {"t": "3.4 Catalyst", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/10-Chemical-Equilibrium#34-catalyst", "c": []}, {"t": "3.5 Summary table", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/10-Chemical-Equilibrium#35-summary-table", "c": []}]}, {"t": "4. Industrial equilibria — the compromise", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/10-Chemical-Equilibrium#4-industrial-equilibria--the-compromise", "c": [{"t": "4.1 Haber process — ammonia", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/10-Chemical-Equilibrium#41-haber-process--ammonia", "c": []}, {"t": "4.2 Contact process — sulphuric acid", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/10-Chemical-Equilibrium#42-contact-process--sulphuric-acid", "c": []}]}, {"t": "5. Must-memorise", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/10-Chemical-Equilibrium#5-must-memorise", "c": []}, {"t": "6. Worked example", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/10-Chemical-Equilibrium#6-worked-example", "c": []}, {"t": "7. Traps", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/10-Chemical-Equilibrium#7-traps", "c": []}, {"t": "8. Self-check", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/10-Chemical-Equilibrium#8-self-check", "c": []}]}, {"t": "11 · Chemistry of Carbon Compounds", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/11-Chemistry-of-Carbon-Compounds", "c": [{"t": "1. Homologous series and functional groups", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/11-Chemistry-of-Carbon-Compounds#1-homologous-series-and-functional-groups", "c": [{"t": "1.1 Extra functional groups — haloalkane, amide, amine", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/11-Chemistry-of-Carbon-Compounds#11-extra-functional-groups--haloalkane-amide-amine", "c": []}, {"t": "1.2 Isomerism", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/11-Chemistry-of-Carbon-Compounds#12-isomerism", "c": []}, {"t": "1.3 Cis–trans and melting point", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/11-Chemistry-of-Carbon-Compounds#13-cistrans-and-melting-point", "c": []}, {"t": "1.4 Enantiomers — the quick test", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/11-Chemistry-of-Carbon-Compounds#14-enantiomers--the-quick-test", "c": []}, {"t": "1.5 Types of isomerism — the chart", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/11-Chemistry-of-Carbon-Compounds#15-types-of-isomerism--the-chart", "c": []}]}, {"t": "2. Reactions by functional group", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/11-Chemistry-of-Carbon-Compounds#2-reactions-by-functional-group", "c": [{"t": "2.1 Alkanes, alkenes, haloalkanes and alcohols — reagents and conditions", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/11-Chemistry-of-Carbon-Compounds#21-alkanes-alkenes-haloalkanes-and-alcohols--reagents-and-conditions", "c": []}, {"t": "2.2 Aldehydes, ketones, carboxylic acids, esters", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/11-Chemistry-of-Carbon-Compounds#22-aldehydes-ketones-carboxylic-acids-esters", "c": []}, {"t": "2.3 Amides — formation and hydrolysis", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/11-Chemistry-of-Carbon-Compounds#23-amides--formation-and-hydrolysis", "c": []}, {"t": "2.4 Reaction notes — reflux, elimination, oxidation temperature", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/11-Chemistry-of-Carbon-Compounds#24-reaction-notes--reflux-elimination-oxidation-temperature", "c": []}, {"t": "2.5 Intramolecular esterification — lactone", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/11-Chemistry-of-Carbon-Compounds#25-intramolecular-esterification--lactone", "c": []}, {"t": "2.6 The reaction map — with reagents [O], [R1], [R2]", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/11-Chemistry-of-Carbon-Compounds#26-the-reaction-map--with-reagents-o-r1-r2", "c": []}, {"t": "2.7 Reaction map — the poster version", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/11-Chemistry-of-Carbon-Compounds#27-reaction-map--the-poster-version", "c": []}]}, {"t": "3. Distinguishing tests — the decision table", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/11-Chemistry-of-Carbon-Compounds#3-distinguishing-tests--the-decision-table", "c": []}, {"t": "4. Important organic substances", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/11-Chemistry-of-Carbon-Compounds#4-important-organic-substances", "c": [{"t": "4.1 Soaps and detergents", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/11-Chemistry-of-Carbon-Compounds#41-soaps-and-detergents", "c": []}, {"t": "4.2 Soapless detergents", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/11-Chemistry-of-Carbon-Compounds#42-soapless-detergents", "c": []}, {"t": "4.3 Condensation polymerisation — Nylon 6,6", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/11-Chemistry-of-Carbon-Compounds#43-condensation-polymerisation--nylon-66", "c": []}, {"t": "4.4 Aspirin — acetylsalicylic acid (extension)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/11-Chemistry-of-Carbon-Compounds#44-aspirin--acetylsalicylic-acid-extension", "c": []}]}, {"t": "5. Traps", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/11-Chemistry-of-Carbon-Compounds#5-traps", "c": []}]}, {"t": "12 · Patterns in the Chemical World", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/12-Patterns-in-the-Chemical-World", "c": [{"t": "1. Period 3 — structure and physical properties", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/12-Patterns-in-the-Chemical-World#1-period-3--structure-and-physical-properties", "c": [{"t": "1.1 The elements", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/12-Patterns-in-the-Chemical-World#11-the-elements", "c": []}, {"t": "1.2 Trends across the period", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/12-Patterns-in-the-Chemical-World#12-trends-across-the-period", "c": []}, {"t": "1.3 Structures and melting points", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/12-Patterns-in-the-Chemical-World#13-structures-and-melting-points", "c": []}]}, {"t": "2. Oxides of Period 3", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/12-Patterns-in-the-Chemical-World#2-oxides-of-period-3", "c": []}, {"t": "3. Chlorides of Period 3", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/12-Patterns-in-the-Chemical-World#3-chlorides-of-period-3", "c": []}, {"t": "4. Transition metals", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/12-Patterns-in-the-Chemical-World#4-transition-metals", "c": [{"t": "4.1 What and where", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/12-Patterns-in-the-Chemical-World#41-what-and-where", "c": []}, {"t": "4.2 General properties", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/12-Patterns-in-the-Chemical-World#42-general-properties", "c": []}, {"t": "4.3 Complex ions", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/12-Patterns-in-the-Chemical-World#43-complex-ions", "c": []}]}, {"t": "5. Must-memorise", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/12-Patterns-in-the-Chemical-World#5-must-memorise", "c": []}, {"t": "6. Worked example", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/12-Patterns-in-the-Chemical-World#6-worked-example", "c": []}, {"t": "7. Traps", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/12-Patterns-in-the-Chemical-World#7-traps", "c": []}, {"t": "8. Self-check", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Topics/12-Patterns-in-the-Chemical-World#8-self-check", "c": []}]}, {"t": "A1 · Formula Sheet and Mole Toolkit", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A1-Formula-Sheet", "c": [{"t": "1. Constants and data", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A1-Formula-Sheet#1-constants-and-data", "c": []}, {"t": "2. The mole — four roads to n", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A1-Formula-Sheet#2-the-mole--four-roads-to-n", "c": [{"t": "2.1 Stoichiometry in 4 steps", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A1-Formula-Sheet#21-stoichiometry-in-4-steps", "c": []}, {"t": "2.2 Limiting reactant", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A1-Formula-Sheet#22-limiting-reactant", "c": []}, {"t": "2.3 Yield and purity", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A1-Formula-Sheet#23-yield-and-purity", "c": []}, {"t": "2.4 Empirical formula (EF) and molecular formula (MF)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A1-Formula-Sheet#24-empirical-formula-ef-and-molecular-formula-mf", "c": []}, {"t": "2.5 Water of crystallisation", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A1-Formula-Sheet#25-water-of-crystallisation", "c": []}]}, {"t": "3. Solutions and titration", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A1-Formula-Sheet#3-solutions-and-titration", "c": []}, {"t": "4. Acids, bases and pH", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A1-Formula-Sheet#4-acids-bases-and-ph", "c": []}, {"t": "5. Energy changes", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A1-Formula-Sheet#5-energy-changes", "c": []}, {"t": "6. Rate and equilibrium", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A1-Formula-Sheet#6-rate-and-equilibrium", "c": []}, {"t": "7. Redox and electrolysis", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A1-Formula-Sheet#7-redox-and-electrolysis", "c": []}, {"t": "8. Must-know constants for organic / patterns", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A1-Formula-Sheet#8-must-know-constants-for-organic--patterns", "c": []}, {"t": "9. The ten traps that cost the most marks", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A1-Formula-Sheet#9-the-ten-traps-that-cost-the-most-marks", "c": []}]}, {"t": "A2 · Chemical Tests Cheat Sheet", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A2-Chemical-Tests-Cheat-Sheet", "c": [{"t": "1. Gas tests", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A2-Chemical-Tests-Cheat-Sheet#1-gas-tests", "c": []}, {"t": "2. Flame tests", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A2-Chemical-Tests-Cheat-Sheet#2-flame-tests", "c": []}, {"t": "3. Cation tests with NaOH(aq) and NH₃(aq)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A2-Chemical-Tests-Cheat-Sheet#3-cation-tests-with-naohaq-and-nhaq", "c": []}, {"t": "4. Anion tests", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A2-Chemical-Tests-Cheat-Sheet#4-anion-tests", "c": []}, {"t": "5. Test for water", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A2-Chemical-Tests-Cheat-Sheet#5-test-for-water", "c": []}, {"t": "6. Organic tests", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A2-Chemical-Tests-Cheat-Sheet#6-organic-tests", "c": []}, {"t": "7. \"Distinguish A from B\" — the classic pairs", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A2-Chemical-Tests-Cheat-Sheet#7-distinguish-a-from-b--the-classic-pairs", "c": []}, {"t": "8. Exam technique for qualitative analysis", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A2-Chemical-Tests-Cheat-Sheet#8-exam-technique-for-qualitative-analysis", "c": []}]}, {"t": "A3 · Organic Reaction Map", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A3-Organic-Reaction-Map", "c": [{"t": "1. The map", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A3-Organic-Reaction-Map#1-the-map", "c": []}, {"t": "2. Every arrow in a table (learn this version)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A3-Organic-Reaction-Map#2-every-arrow-in-a-table-learn-this-version", "c": []}, {"t": "3. Reagent → effect (reverse lookup)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A3-Organic-Reaction-Map#3-reagent--effect-reverse-lookup", "c": []}, {"t": "4. Functional group → reactions summary", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A3-Organic-Reaction-Map#4-functional-group--reactions-summary", "c": []}, {"t": "5. Planning a synthesis — worked route", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A3-Organic-Reaction-Map#5-planning-a-synthesis--worked-route", "c": []}, {"t": "6. Synthesis pitfalls", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A3-Organic-Reaction-Map#6-synthesis-pitfalls", "c": []}, {"t": "7. The class-note map — reagents [O], [R1], [R2] and amide arrows", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A3-Organic-Reaction-Map#7-the-class-note-map--reagents-o-r1-r2-and-amide-arrows", "c": []}]}, {"t": "A4 · Exam Technique and Traps", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A4-Exam-Technique-and-Traps", "c": [{"t": "1. The papers at a glance", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A4-Exam-Technique-and-Traps#1-the-papers-at-a-glance", "c": []}, {"t": "2. Command words — what the examiner wants", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A4-Exam-Technique-and-Traps#2-command-words--what-the-examiner-wants", "c": []}, {"t": "3. Answer templates that earn marks", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A4-Exam-Technique-and-Traps#3-answer-templates-that-earn-marks", "c": [{"t": "3.1 Structure and properties", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A4-Exam-Technique-and-Traps#31-structure-and-properties", "c": []}, {"t": "3.2 Rate of reaction", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A4-Exam-Technique-and-Traps#32-rate-of-reaction", "c": []}, {"t": "3.3 Equilibrium", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A4-Exam-Technique-and-Traps#33-equilibrium", "c": []}, {"t": "3.4 Energy", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A4-Exam-Technique-and-Traps#34-energy", "c": []}, {"t": "3.5 Redox and electrolysis", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A4-Exam-Technique-and-Traps#35-redox-and-electrolysis", "c": []}, {"t": "3.6 Organic chemistry", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A4-Exam-Technique-and-Traps#36-organic-chemistry", "c": []}, {"t": "3.7 Qualitative analysis", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A4-Exam-Technique-and-Traps#37-qualitative-analysis", "c": []}]}, {"t": "4. Top traps by topic", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A4-Exam-Technique-and-Traps#4-top-traps-by-topic", "c": []}, {"t": "5. Calculation hygiene (easy marks)", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A4-Exam-Technique-and-Traps#5-calculation-hygiene-easy-marks", "c": []}, {"t": "6. Practical / experimental questions", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A4-Exam-Technique-and-Traps#6-practical--experimental-questions", "c": []}, {"t": "7. Definitions bank — say it word-perfect", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A4-Exam-Technique-and-Traps#7-definitions-bank--say-it-word-perfect", "c": []}, {"t": "8. One-week-out checklist", "h": "https://tianfangyuanyi.github.io/hkdse-chemistry/Toolkit/A4-Exam-Technique-and-Traps#8-one-week-out-checklist", "c": []}]}]};
+const SVGNS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('svg');
+const vp  = document.getElementById('viewport');
+const toast = document.getElementById('toast');
+const FONT = ' system-ui, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif';
+const COLGAP = 58, VGAP = 9, BRANCHGAP = 16;
+const PALETTE = ['#e05252','#e07a2f','#c99a06','#79a51c','#2f9e5b','#13a08c','#1a8fb5','#2f7fd4','#4a66d6','#7a56d1','#a24bc4','#c0459a','#7d8794'];
+
+const meas = document.createElement('canvas').getContext('2d');
+const all = [];
+function build(src, depth, parent, branch){
+  const n = {t:src.t, h:src.h||'', depth, parent, branch, children:[], collapsed: depth>=1, id: all.length};
+  all.push(n);
+  (src.c||[]).forEach((c,i)=> n.children.push(build(c, depth+1, n, depth===0 ? i : branch)));
+  return n;
+}
+const ROOT = build(TREE, 0, null, -1);
+
+/* ---------- text measuring & wrapping ---------- */
+function fontSpec(d){
+  if(d===0) return {w:700, s:18,  padX:20, padY:12, maxW:320};
+  if(d===1) return {w:600, s:14.5,padX:15, padY:9,  maxW:310};
+  if(d===2) return {w:500, s:13,  padX:13, padY:7,  maxW:330};
+  return           {w:400, s:12.5,padX:11, padY:6,  maxW:340};
+}
+function wrapText(text, maxW, font){
+  meas.font = font + FONT;
+  if(meas.measureText(text).width <= maxW) return [text];
+  const words = text.split(' ');
+  const lines = []; let cur = '';
+  for(const w of words){
+    const test = cur ? cur + ' ' + w : w;
+    if(meas.measureText(test).width <= maxW || !cur){ cur = test; }
+    else { lines.push(cur); cur = w; }
+  }
+  if(cur) lines.push(cur);
+  return lines;
+}
+function measure(n){
+  if(n.w) return;
+  const f = fontSpec(n.depth);
+  const font = f.w + ' ' + f.s + 'px';
+  n.font = font; n.fs = f.s;
+  n.lines = wrapText(n.t, f.maxW, font);
+  meas.font = font + FONT;
+  const tw = Math.max.apply(null, n.lines.map(l => meas.measureText(l).width));
+  n.lh = Math.round(f.s * 1.4);
+  n.padX = f.padX; n.padY = f.padY;
+  n.w = Math.ceil(tw) + f.padX * 2;
+  n.h = n.lines.length * n.lh + f.padY * 2;
+}
+
+/* ---------- layout ---------- */
+function prep(n){
+  measure(n);
+  if(!n.collapsed) n.children.forEach(prep);
+}
+let placed = [];
+function place(n, xa, dir){
+  n.dir = dir;
+  n.x = dir > 0 ? xa : xa - n.w;
+  placed.push(n);
+  const kids = n.collapsed ? [] : n.children;
+  if(!kids.length){
+    n.cy = cursor + n.h / 2;
+    cursor += n.h + VGAP;
+  } else {
+    const xc = dir > 0 ? n.x + n.w + COLGAP : n.x - COLGAP;
+    kids.forEach(k => place(k, xc, dir));
+    n.cy = (kids[0].cy + kids[kids.length - 1].cy) / 2;
+  }
+  n.y = n.cy - n.h / 2;
+}
+let cursor = 0;
+function layoutSide(list, dir){
+  if(!list.length) return;
+  cursor = 0;
+  const xr = dir > 0 ? ROOT.w / 2 + COLGAP : -ROOT.w / 2 - COLGAP;
+  list.forEach(n => { place(n, xr, dir); cursor += BRANCHGAP; });
+}
+function computeLayout(){
+  placed = [];
+  prep(ROOT);
+  ROOT.x = -ROOT.w / 2; ROOT.cy = 0; ROOT.y = -ROOT.h / 2;
+  placed.push(ROOT);
+  const kids = ROOT.collapsed ? [] : ROOT.children;
+  const half = Math.ceil(kids.length / 2);
+  const right = kids.slice(0, half), left = kids.slice(half);
+  const before = placed.length;
+  layoutSide(right, +1);
+  const afterRight = placed.slice(before);
+  cursor = 0;
+  layoutSide(left, -1);
+  const afterLeft = placed.slice(before + afterRight.length);
+  function recenter(arr){
+    if(!arr.length) return;
+    let mn = Infinity, mx = -Infinity;
+    arr.forEach(n => { mn = Math.min(mn, n.y); mx = Math.max(mx, n.y + n.h); });
+    const mid = (mn + mx) / 2;
+    arr.forEach(n => { n.y -= mid; n.cy -= mid; });
+  }
+  recenter(afterRight); recenter(afterLeft);
+}
+
+/* ---------- drawing ---------- */
+let highlight = null; // Set<node> or null
+function el(tag, attrs, parent){
+  const e = document.createElementNS(SVGNS, tag);
+  for(const k in attrs) e.setAttribute(k, attrs[k]);
+  if(parent) parent.appendChild(e);
+  return e;
+}
+function branchColor(n){
+  if(n.branch < 0 || n.branch >= PALETTE.length) return '#6b7280';
+  return PALETTE[n.branch];
+}
+function render(){
+  computeLayout();
+  vp.innerHTML = '';
+  const edgesG = el('g', {}, vp);
+  const nodesG = el('g', {}, vp);
+
+  // edges
+  placed.forEach(n => {
+    if(n === ROOT) return;
+    const p = n.parent, c = branchColor(n);
+    let d;
+    if(n.dir > 0){
+      const x1 = p.x + p.w, y1 = p.cy, x2 = n.x, y2 = n.cy;
+      const dx = Math.max(22, (x2 - x1) * 0.5);
+      d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+    } else {
+      const x1 = p.x, y1 = p.cy, x2 = n.x + n.w, y2 = n.cy;
+      const dx = Math.min(-22, (x2 - x1) * 0.5);
+      d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+    }
+    el('path', {d, class:'edge', stroke: c}, edgesG);
+  });
+
+  // nodes
+  placed.forEach(n => {
+    const c = branchColor(n);
+    const g = el('g', {class:'node' + (n.h ? '' : ' no-link'), transform:`translate(${n.x},${n.y})`}, nodesG);
+    let fill = '#ffffff', stroke = '#d5d8de', tcolor = '#1f2937', sw = 1.2;
+    if(n.depth === 0){ fill = '#1f2937'; stroke = '#111827'; tcolor = '#ffffff'; sw = 1.4; }
+    else if(n.depth === 1){ fill = tint(c, .13); stroke = c; tcolor = '#111827'; sw = 1.6; }
+    else if(n.depth === 2){ fill = '#ffffff'; stroke = c; tcolor = '#1f2937'; sw = 1.2; }
+    else { fill = '#ffffff'; stroke = '#d9dce2'; tcolor = '#4b5563'; sw = 1; }
+    if(n.depth === 3){ g.setAttribute('opacity', '0.96'); }
+    const rect = el('rect', {class:'box', x:0, y:0, width:n.w, height:n.h, rx: n.depth===0?13:(n.depth===1?10:8),
+      fill, stroke, 'stroke-width':sw}, g);
+    if(n.depth === 2 || n.depth === 3){
+      // coloured accent bar on the parent-facing edge
+      const bw = 3;
+      const bx = n.dir > 0 ? 0 : n.w - bw;
+      el('rect', {x:bx, y:5, width:bw, height:n.h-10, rx:1.5, fill:c, opacity:.9}, g);
+    }
+    const txt = el('text', {fill:tcolor, 'font-size':n.fs, 'font-weight': (n.depth<=1?600:(n.depth===2?500:400)), 'font-family': FONT.trim()}, g);
+    n.lines.forEach((line, i) => {
+      const ts = el('tspan', {x: n.padX, y: n.padY + n.lh * (i + 0.5), 'dominant-baseline':'central'}, txt);
+      ts.textContent = line;
+    });
+    if(n.lines.length > 1 && n.depth >= 2){
+      // keep accent bar full height (already), fine
+    }
+    // badge for expandable nodes
+    if(n.children.length && n !== ROOT){
+      const bx = n.dir > 0 ? n.x + n.w + 2 : n.x - 2;
+      const by = n.cy;
+      const bg = el('g', {class:'badge'}, nodesG);
+      const circle = el('circle', {cx: bx, cy: by, r: 9, stroke: c, 'stroke-width':1.5}, bg);
+      const bt = el('text', {x: bx, y: by, 'text-anchor':'middle', 'dominant-baseline':'central', fill: c,
+        'font-size': 12, 'font-weight':700, 'font-family': FONT.trim()}, bg);
+      bt.textContent = n.collapsed ? '+' : '−';
+      const tip = el('title', {}, bg);
+      tip.textContent = n.collapsed ? `展开 ${n.children.length} 个子节点` : '收起';
+      bg.addEventListener('click', ev => { ev.stopPropagation(); n.collapsed = !n.collapsed; render(); fit(); });
+    }
+    // styling html
+    const href = n.h;
+    g.addEventListener('click', ev => {
+      ev.stopPropagation();
+      if(!href) return;
+      openInObsidian(n);
+    });
+    const t = el('title', {}, g);
+    t.textContent = n.t + (href ? '\n点击 → 在 Obsidian 打开' : '');
+    if(highlight){
+      if(highlight.has(n)) g.classList.add('match');
+      else g.classList.add('dim');
+    }
+  });
+}
+
+function tint(hex, alpha){
+  const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+/* ---------- jump to Obsidian ---------- */
+let toastTimer = null;
+function showToast(html){
+  toast.innerHTML = html;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> toast.classList.remove('show'), 3200);
+}
+function openInObsidian(n){
+  const path = n.parent && n.parent.depth===0 ? n.t : (n.parent ? n.parent.t + ' › ' + n.t : n.t);
+  let w = null;
+  try { w = window.open(n.h, '_blank'); } catch(e){}
+  if(!w){ try { window.location.href = n.h; } catch(e){} }
+  showToast(`→ 正在打开 Obsidian：<b>${escapeHtml(path)}</b><a href="${n.h}" target="_blank">没反应？点这里</a>`);
+}
+function escapeHtml(s){ return s.replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])); }
+
+/* ---------- view transform ---------- */
+let view = {x:0, y:0, k:1};
+function applyView(){
+  vp.setAttribute('transform', `translate(${view.x},${view.y}) scale(${view.k})`);
+}
+function bounds(){
+  let mnx=Infinity, mny=Infinity, mxx=-Infinity, mxy=-Infinity;
+  placed.forEach(n => {
+    mnx = Math.min(mnx, n.x); mxx = Math.max(mxx, n.x + n.w);
+    mny = Math.min(mny, n.y); mxy = Math.max(mxy, n.y + n.h);
+    if(n.children.length && n !== ROOT && n.dir > 0) mxx = Math.max(mxx, n.x + n.w + 12);
+    if(n.children.length && n !== ROOT && n.dir < 0) mnx = Math.min(mnx, n.x - 12);
+  });
+  return {mnx, mny, mxx, mxy};
+}
+function fit(){
+  const W = svg.clientWidth, H = svg.clientHeight;
+  if(!W || !H) return;
+  const b = bounds();
+  const pad = 60;
+  const bw = (b.mxx - b.mnx) + pad*2, bh = (b.mxy - b.mny) + pad*2;
+  let k = Math.min(W / bw, H / bh);
+  k = Math.max(0.12, Math.min(k, 1.15));
+  view.k = k;
+  view.x = W/2 - k * (b.mnx + b.mxx)/2;
+  view.y = H/2 - k * (b.mny + b.mxy)/2;
+  applyView();
+}
+function zoomAt(cx, cy, factor){
+  const k2 = Math.max(0.08, Math.min(3, view.k * factor));
+  const f = k2 / view.k;
+  view.x = cx - (cx - view.x) * f;
+  view.y = cy - (cy - view.y) * f;
+  view.k = k2;
+  applyView();
+}
+
+/* ---------- interactions ---------- */
+let drag = null, suppressClick = false;
+svg.addEventListener('pointerdown', e => {
+  if(e.target.closest('.badge') || e.button !== 0) return;
+  drag = {sx:e.clientX, sy:e.clientY, vx:view.x, vy:view.y, moved:false};
+  svg.classList.add('dragging');
+});
+window.addEventListener('pointermove', e => {
+  if(!drag) return;
+  const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+  if(Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+  if(drag.moved){ view.x = drag.vx + dx; view.y = drag.vy + dy; applyView(); }
+});
+window.addEventListener('pointerup', () => {
+  if(drag && drag.moved) suppressClick = true;
+  drag = null;
+  svg.classList.remove('dragging');
+});
+svg.addEventListener('click', e => {
+  if(suppressClick){ e.stopPropagation(); e.preventDefault(); suppressClick = false; }
+}, true);
+svg.addEventListener('wheel', e => {
+  e.preventDefault();
+  const rect = svg.getBoundingClientRect();
+  zoomAt(e.clientX - rect.left, e.clientY - rect.top, Math.exp(-e.deltaY * 0.0015));
+}, {passive:false});
+svg.addEventListener('dblclick', e => { if(!e.target.closest('.node')) fit(); });
+
+document.getElementById('btnAll').onclick = () => { all.forEach(n => { if(n.children.length) n.collapsed = false; }); render(); fit(); };
+document.getElementById('btnNone').onclick = () => { all.forEach(n => { if(n.depth >= 1) n.collapsed = true; }); render(); fit(); };
+document.getElementById('btnFit').onclick = fit;
+document.getElementById('btnIn').onclick  = () => zoomAt(svg.clientWidth/2, svg.clientHeight/2, 1.25);
+document.getElementById('btnOut').onclick = () => zoomAt(svg.clientWidth/2, svg.clientHeight/2, 0.8);
+
+/* ---------- search ---------- */
+const q = document.getElementById('q');
+const qcount = document.getElementById('qcount');
+let matches = [];
+q.addEventListener('input', () => {
+  const term = q.value.trim().toLowerCase();
+  if(!term){
+    highlight = null; matches = []; qcount.textContent = ''; render(); fit(); return;
+  }
+  all.forEach(n => { if(n.children.length) n.collapsed = false; });
+  matches = all.filter(n => n.t.toLowerCase().includes(term));
+  highlight = new Set(matches);
+  render(); fit();
+  qcount.textContent = matches.length ? matches.length + ' 处' : '无';
+});
+q.addEventListener('keydown', e => {
+  if(e.key !== 'Enter' || !matches.length) return;
+  highlight = new Set(matches);
+  render();
+  const n = matches[(window.__mi = ((window.__mi||0)+1) % matches.length)];
+  // zoom to match
+  const W = svg.clientWidth, H = svg.clientHeight;
+  const k = Math.max(0.85, Math.min(1.25, view.k * 1.5));
+  view.k = k;
+  view.x = W/2 - k * (n.x + n.w/2);
+  view.y = H/2 - k * n.cy;
+  applyView();
+});
+
+/* ---------- boot ---------- */
+render();
+fit();
+window.addEventListener('resize', () => fit());
+</script>
+</body>
+</html>

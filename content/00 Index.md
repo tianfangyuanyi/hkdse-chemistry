@@ -21,6 +21,8 @@ tags:
 | `00 Mind Map.canvas` — **Obsidian built-in Canvas** | Open it in Obsidian: **single click a card → opens that note / heading**. Centre → 12 topics + toolkit → every `##` section (colour-coded per topic). |
 | `00 Mind Map.html` — **interactive mind map** | Opens in any browser / preview panel. Search box, expand & collapse, zoom & pan; **click a node → opens Obsidian at that heading**. |
 | `HKDSE Chemistry Mind Map.xmind` | Classic XMind mind map of the **whole vault** (354 nodes: topics → `##` sections → `###` sub-sections). Every node carries an `obsidian://` hyperlink. |
+| **On the website**: `https://tianfangyuanyi.github.io/hkdse-chemistry/00-Mind-Map` | The same mind map embedded in the **Quartz site** — nodes open the **website pages** (no Obsidian needed). Full-screen file: `/static/mindmap.html`. |
+| **On the website**: `https://tianfangyuanyi.github.io/hkdse-chemistry/00-Mind-Map` | The same mind map embedded in the **Quartz site** — nodes open the **website pages** (no Obsidian needed). Full-screen file: `/static/mindmap.html`. |
 
 > [!tip] All three are generated from the same structure: centre → 12 topics + Toolkit → sections → sub-sections. If you rename or add headings later, tell me and I regenerate them.
 
