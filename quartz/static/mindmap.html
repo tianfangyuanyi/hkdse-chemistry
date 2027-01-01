@@ -114,7 +114,7 @@ const PALETTE = ['#e05252','#e07a2f','#c99a06','#79a51c','#2f9e5b','#13a08c','#1
 const meas = document.createElement('canvas').getContext('2d');
 const all = [];
 function build(src, depth, parent, branch){
-  const n = {t:src.t, h:src.h||'', depth, parent, branch, children:[], collapsed: depth>=1, id: all.length};
+  const n = {t:src.t, url:src.h||'', depth, parent, branch, children:[], collapsed: depth>=1, id: all.length};
   all.push(n);
   (src.c||[]).forEach((c,i)=> n.children.push(build(c, depth+1, n, depth===0 ? i : branch)));
   return n;
@@ -245,7 +245,7 @@ function render(){
   // nodes
   placed.forEach(n => {
     const c = branchColor(n);
-    const g = el('g', {class:'node' + (n.h ? '' : ' no-link'), transform:`translate(${n.x},${n.y})`}, nodesG);
+    const g = el('g', {class:'node' + (n.url ? '' : ' no-link'), transform:`translate(${n.x},${n.y})`}, nodesG);
     let fill = '#ffffff', stroke = '#d5d8de', tcolor = '#1f2937', sw = 1.2;
     if(n.depth === 0){ fill = '#1f2937'; stroke = '#111827'; tcolor = '#ffffff'; sw = 1.4; }
     else if(n.depth === 1){ fill = tint(c, .13); stroke = c; tcolor = '#111827'; sw = 1.6; }
@@ -282,7 +282,7 @@ function render(){
       bg.addEventListener('click', ev => { ev.stopPropagation(); userMoved = true; n.collapsed = !n.collapsed; render(); });
     }
     // styling html
-    const href = n.h;
+    const href = n.url;
     g.addEventListener('click', ev => {
       ev.stopPropagation();
       if(!href) return;
@@ -313,9 +313,9 @@ function showToast(html){
 function openInObsidian(n){
   const path = n.parent && n.parent.depth===0 ? n.t : (n.parent ? n.parent.t + ' › ' + n.t : n.t);
   let w = null;
-  try { w = window.open(n.h, '_blank'); } catch(e){}
-  if(!w){ try { window.top.location.href = n.h; } catch(e){ window.location.href = n.h; } }
-  showToast(`→ 正在打开页面：<b>${escapeHtml(path)}</b><a href="${n.h}" target="_blank">没反应？点这里</a>`);
+  try { w = window.open(n.url, '_blank'); } catch(e){}
+  if(!w){ try { window.top.location.href = n.url; } catch(e){ window.location.href = n.url; } }
+  showToast(`→ 正在打开页面：<b>${escapeHtml(path)}</b><a href="${n.url}" target="_blank">没反应？点这里</a>`);
 }
 function escapeHtml(s){ return s.replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])); }
 
