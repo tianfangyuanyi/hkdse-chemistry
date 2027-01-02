@@ -173,6 +173,9 @@ Examples (any balanced alkane → alkane + alkene works):
 - Alkenes react **very slowly with iodine** — iodine is *not* used to test for unsaturation; use bromine water.
 - **Cold, dilute, acidified KMnO₄** oxidises an alkene (→ diol). If the KMnO₄ is **not acidified**, **MnO₂** (brown/black solid) is produced.
 
+> [!note] Peroxide effect — HBr + alkene with H₂O₂
+> When propene reacts with hydrogen bromide in the presence of hydrogen peroxide, **1-bromopropane** is the major product as the reaction proceeds via a **different reaction mechanism** (free-radical addition → **anti-Markovnikov**). Without H₂O₂ the major product is **2-bromopropane** (Markovnikov).
+
 ---
 
 ## 4. Addition polymerisation

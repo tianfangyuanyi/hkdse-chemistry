@@ -17,6 +17,7 @@ type: reagents
 | alkene → alkane | H₂, Pt / Pd / Ni | addition (hydrogenation) | [[11 Chemistry of Carbon Compounds#2.1 Alkanes, alkenes, haloalkanes and alcohols — reagents and conditions\|T11]] |
 | alkene → dihaloalkane | X₂ in organic solvent | addition | [[11 Chemistry of Carbon Compounds#2.1 Alkanes, alkenes, haloalkanes and alcohols — reagents and conditions\|T11]] |
 | alkene → haloalkane | HX (HCl, HBr) | addition | [[11 Chemistry of Carbon Compounds#2.1 Alkanes, alkenes, haloalkanes and alcohols — reagents and conditions\|T11]] |
+| alkene → haloalkane (**anti-Markovnikov**) | HBr + **H₂O₂ (peroxide)** — free-radical mechanism | addition (peroxide effect) | [[11 Chemistry of Carbon Compounds#2.1 Alkanes, alkenes, haloalkanes and alcohols — reagents and conditions\|T11]] |
 | alkene → alcohol | H₂O(g), H₃PO₄ catalyst, heat + pressure | hydration / addition | [[05 Fossil Fuels and Carbon Compounds#3.5 Alkenes — extra points\|T5]] |
 | alkene → 1,2-diol | acidified KMnO₄ (cold, dilute) | oxidation | [[05 Fossil Fuels and Carbon Compounds#3.3 Alkenes — oxidation by acidified KMnO₄\|T5]] |
 | haloalkane → alcohol | NaOH(aq), heat | substitution (hydrolysis) | [[11 Chemistry of Carbon Compounds#2.1 Alkanes, alkenes, haloalkanes and alcohols — reagents and conditions\|T11]] |
@@ -57,8 +58,8 @@ type: reagents
 | NH₃(aq) | weak alkali; precipitates Cu²⁺/Zn²⁺/Ag⁺ hydroxides which dissolve in excess | [[04 Acids and Bases#5.1 Reactions with excess NaOH(aq) and excess NH₃(aq)\|T4]] |
 | Na₂CO₃(aq) | neutralise acids; test for acidic organic compounds (effervescence) | [[11 Chemistry of Carbon Compounds#3. Distinguishing tests — the decision table\|T11]] |
 | Fe powder, Zn | reducing agent; displace less reactive metals from solution | [[03 Metals#2.6 Displacement reactions\|T3]] |
-| Ca(OH)₂ (slaked lime) | neutralise acidic waste water; treat acidic soil; test for CO₂ | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.9 Environmental impact of the electroplating industry\|T7]] |
-| Na₂SO₃ | reducing agent for Cr₂O₇²⁻ → Cr³⁺ | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.9 Environmental impact of the electroplating industry\|T7]] |
+| Ca(OH)₂ (slaked lime) | neutralise acidic waste water; treat acidic soil; test for CO₂ | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.8 Environmental impact of the electroplating industry\|T7]] |
+| Na₂SO₃ | reducing agent for Cr₂O₇²⁻ → Cr³⁺ | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.8 Environmental impact of the electroplating industry\|T7]] |
 | SO₂(aq) | reducing agent (sulphite) | [[07 Redox Reactions, Chemical Cells and Electrolysis#2.5 Sulphur dioxide as a reducing agent\|T7]] |
 | Cl₂ | oxidising agent; bleaching; water disinfection | [[01 Planet Earth#4.4 Water treatment (brief)\|T1]] |
 | H₂, Ni/Pt/Pd | hydrogenation (alkene → alkane) | [[11 Chemistry of Carbon Compounds#2.1 Alkanes, alkenes, haloalkanes and alcohols — reagents and conditions\|T11]] |

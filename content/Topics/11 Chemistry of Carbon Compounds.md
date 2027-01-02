@@ -27,24 +27,20 @@ tags:
 
 ### 1.1 Extra functional groups — haloalkane, amide, amine
 
-| Series | General formula | Functional group | Name notes |
-| --- | --- | --- | --- |
-| Haloalkane | CₙH₂ₙ₊₁X | –X (F, Cl, Br, I) | halo- … -ane |
-| Amide | RCONH₂ (primary) · CₙH₂ₙ₊₁NO | –CONH₂ | amide / carboxamide |
-| Amine | RNH₂ (primary) · CₙH₂ₙ₊₃N | –NH₂ | amino / amine |
+| Series     | General formula              | Functional group  | Name notes          |
+| ---------- | ---------------------------- | ----------------- | ------------------- |
+| Haloalkane | CₙH₂ₙ₊₁X                     | –X (F, Cl, Br, I) | halo- … -ane        |
+| Amide      | RCONH₂ (primary) · CₙH₂ₙ₊₁NO | –CONH₂            | amide / carboxamide |
+| Amine      | RNH₂ (primary) · CₙH₂ₙ₊₃N    | –NH₂              | amino / amine       |
 
-### 1.2 Isomerism
-
-> [!tip] Definition
-> **Structural isomers** have the **same molecular formula** but **different structural formulae** (different connectivity).
-
-### 1.3 Cis–trans and melting point
+### 1.2 Cis–trans and melting point
 
 - Comparing **cis** and **trans** isomers: the *trans* isomer is more **symmetrical / rod-like** → packs more closely → **stronger van der Waals' forces** → usually a **higher melting point**; the *cis* isomer is bent (and more polar) → poorer packing → **lower m.p.**
 
 ![[cis-trans-melting-points.png]]
+###                       cis                                                                  trans
 
-### 1.4 Enantiomers — the quick test
+### 1.3 Enantiomers — the quick test
 
 - For a molecule with **one chiral centre**: **swap two groups** on the chiral carbon, and count the swaps:
   - **even** number of swaps → **identical** molecule;
@@ -53,7 +49,7 @@ tags:
 - **Cyclic compounds**: trace the **clockwise** and **anticlockwise** paths around the ring from the carbon atom — if the two paths are **identical**, that carbon is **not** a chiral centre.
 - Enantiomers have the **same physical and chemical properties** (except the direction they rotate the plane of polarised light) — separated only by biological/optical methods.
 
-### 1.5 Types of isomerism — the chart
+### 1.4 Types of isomerism — the chart
 
 ![[isomer-classification-chart.png]]
 
@@ -72,13 +68,20 @@ tags:
 | Alkane → haloalkane | CH₃CH₂CH₂CH₃ (excess) → CH₃CH₂CH₂CH₂X (major) | X₂ (Cl₂ / Br₂), **UV light** or heat | substitution |
 | Alkene → alkane | CH₃CH=CH₂ → CH₃CH₂CH₃ | H₂, Pt / Pd / Ni | addition |
 | Alkene → dihaloalkane | CH₃CH=CH₂ → CH₃CHXCH₂X | X₂ (Cl₂, Br₂, I₂) in organic solvent | addition |
-| Alkene → haloalkane | CH₃CH=CH₂ → CH₃CHXCH₃ (major) | HX (HCl, HBr) | addition |
+| Alkene → haloalkane (Markovnikov) | CH₃CH=CH₂ → CH₃CHXCH₃ (major) | HX (HCl, HBr) | addition |
+| Alkene → haloalkane (**anti-Markovnikov**, peroxide) | CH₃CH=CH₂ → CH₃CH₂CH₂Br (major) | HBr **with H₂O₂ (peroxide)**, heat / UV | addition — **different mechanism** |
 | Haloalkane → alcohol | CH₃CH₂CH₂X → CH₃CH₂CH₂OH | OH⁻(aq) i.e. NaOH(aq), heat | substitution |
 | Alcohol → haloalkane | CH₃CH₂CH₂OH → CH₃CH₂CH₂X | HX or PX₃, heat | substitution |
 | Alcohol → alkene | CH₃CH₂CH₂OH → CH₃CH=CH₂ | conc. H₂SO₄, heat **or** Al₂O₃, heat | dehydration (elimination) |
 | 1° alcohol → aldehyde | CH₃CH₂CH₂OH → CH₃CH₂CHO | Cr₂O₇²⁻/H⁺, heat, **distil off** the product | oxidation |
 | 1° alcohol → carboxylic acid | CH₃CH₂CH₂OH → CH₃CH₂COOH | Cr₂O₇²⁻/H⁺, heat **under reflux** | oxidation |
 | 2° alcohol → ketone | CH₃CH(OH)CH₃ → CH₃COCH₃ | Cr₂O₇²⁻/H⁺, heat | oxidation |
+
+> [!note] Propene + HBr with hydrogen peroxide
+> When propene reacts with hydrogen bromide in the presence of hydrogen peroxide, **1-bromopropane** is the major product, as the reaction proceeds via a **different reaction mechanism** (free-radical addition; the peroxide effect — **anti-Markovnikov** addition).
+> - Without peroxide: CH₃CH=CH₂ + HBr → **2-bromopropane** (major, Markovnikov)
+> - With H₂O₂: CH₃CH=CH₂ + HBr → **1-bromopropane** (major, anti-Markovnikov)
+> - Only HBr shows this peroxide effect; HCl and HI do not.
 
 ### 2.2 Aldehydes, ketones, carboxylic acids, esters
 
