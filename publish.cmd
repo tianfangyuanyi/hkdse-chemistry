@@ -25,6 +25,16 @@ node transform-mindmap.mjs
 if errorlevel 1 ( echo MIND MAP STEP FAILED (node not found?) & popd & pause & exit /b 1 )
 
 echo [3/5] Building the site ...
+rem Use a Node.js installation that actually ships npx (PATH order may point
+rem to a stale Node folder like C://Program Files (x86)\nodejs without npx).
+set "NODEDIR="
+if exist "C://Users//frank//.workbuddy//binaries//node//versions//22.23.4-6//npx.cmd" set "NODEDIR=C://Users//frank//.workbuddy//binaries//node//versions//22.23.4-6"
+if not defined NODEDIR for /d %%D in ("C://Users//frank//.workbuddy//binaries//node//versions//*") do if exist "%%D\npx.cmd" set "NODEDIR=%%D"
+if not defined NODEDIR if exist "C://Program Files//nodejs//npx.cmd" set "NODEDIR=C://Program Files\nodejs"
+if not defined NODEDIR ( echo ERROR: no Node.js installation with npx was found on this PC. & popd & pause & exit /b 1 )
+set "PATH=%NODEDIR%;%PATH%"
+echo Using Node: %NODEDIR%
+node -v
 call npx quartz build
 if errorlevel 1 (
   echo BUILD FAILED - nothing was pushed. Read the error above, fix it, then run this script again.

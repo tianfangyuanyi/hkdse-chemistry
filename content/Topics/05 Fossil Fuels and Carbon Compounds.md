@@ -183,16 +183,11 @@ Examples (any balanced alkane → alkane + alkene works):
 > [!tip] Definition
 > **Addition polymerisation**: many small **monomer** molecules (each with a C=C) join together by **addition** across the double bond to form a **long-chain polymer**; **no other product** is formed.
 
-### 4.1 Addition polymers you must know
+### 4.1 Addition polymers
 
-**PE / PP / PVC / PS** — structure, properties and uses:
-
-![[addition-polymers-pe-pp-pvc-ps.png]]
-
-**Expanded polystyrene & Perspex (PMMA)**:
 
 ![[addition-polymers-expanded-ps-perspex.png]]
-
+![[addition-polymers-pe-pp-pvc-ps.png]]
 > [!tip] LDPE vs HDPE
 > LDPE = branched chains, softens in boiling water, flexible (bags, film); HDPE = unbranched, packs closer → quite rigid, chemical-resistant, higher m.p. (bottles, buckets).
 
@@ -224,7 +219,6 @@ Examples (any balanced alkane → alkane + alkene works):
 > (a) **Poly(chloroethene) (PVC)**; monomer **chloroethene, CH₂=CHCl**.
 > (b) n CH₂=CHCl → –[CH₂–CHCl]ₙ–
 > (c) Rigid/weather-resistant → **pipes, window frames**; does not conduct → cable insulation.
-
 ---
 
 ## 6. Traps
