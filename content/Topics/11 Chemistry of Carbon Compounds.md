@@ -86,6 +86,14 @@ tags:
 
 ### 2.2 Aldehydes, ketones, carboxylic acids, esters
 
+**Carboxylic acid dimers** — two alkanoic acid molecules held together by **two hydrogen bonds** between their –COOH groups:
+
+![[alkanoic-acid-dimer.jpg]]
+
+- Explains why ethanoic acid has a **much higher b.p.** than similar-Mr ketones / alcohols (the dimer has roughly **double the Mr** → stronger van der Waals' forces between dimers, plus the H-bonds themselves).
+- Pure ethanoic acid ("glacial") is a liquid because of these dimers; in water the –COOH groups hydrogen-bond with water instead.
+
+
 | Conversion | Example | Reagents and conditions | Type |
 | ----------------------------- | --------------------------------------- | ------------------------------------------------ | ----------------------------------- |
 | Aldehyde → carboxylic acid | CH₃CH₂CHO → CH₃CH₂COOH | Cr₂O₇²⁻/H⁺, heat, reflux | oxidation |
@@ -107,8 +115,6 @@ tags:
 - **Alkaline hydrolysis of an N-substituted amide**: RCONHR′ + OH⁻ →(Δ) **RCOO⁻ + R′NH₂**.
 
 ### 2.4 Reaction notes — reflux, elimination, oxidation temperature
-
-![[alkanoic-acid-dimer.jpg]]
 
 - **Alkane** is the **least dense** among hydrocarbons of the same carbon number (less dense than water).
 - **Heat under reflux** when the product has a **low boiling point** yet needs **long heating** (small haloalkanes) — reflux lets you boil without losing the product.

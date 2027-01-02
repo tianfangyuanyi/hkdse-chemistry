@@ -29,12 +29,12 @@ Every image in `Attachments/` and where it is used. `![[name.png]]` works in any
 | `lactone-formation-4-hydroxypentanoic-acid.png` | 11 Chemistry of Carbon Compounds, BT-17 Diagrams & Images Index |
 | `organic-reaction-map-with-reagents.png` | 11 Chemistry of Carbon Compounds, BT-17 Diagrams & Images Index |
 | `organic-reaction-map.png` | 11 Chemistry of Carbon Compounds, A3 Organic Reaction Map, BT-17 Diagrams & Images Index |
+| `pet-condensation-equation.png` | 11 Chemistry of Carbon Compounds, BT-17 Diagrams & Images Index |
 
 ## Processes, apparatus and data
 
 | Image | Where used |
 | --- | --- |
-| `alkanoic-acid-dimer.jpg` | 11 Chemistry of Carbon Compounds, BT-17 Diagrams & Images Index |
 | `anode-cathode-mnemonic.jpg` | 07 Redox Reactions, Chemical Cells and Electrolysis, BT-17 Diagrams & Images Index |
 | `anodisation-setup.png` | 03 Metals, BT-17 Diagrams & Images Index |
 | `changes-of-state.png` | 01 Planet Earth, BT-17 Diagrams & Images Index |
@@ -72,6 +72,7 @@ Every image in `Attachments/` and where it is used. `![[name.png]]` works in any
 | --- | --- |
 | `alcohol-classes.png` | BT-15 Ions, Formulas & Naming, BT-17 Diagrams & Images Index |
 | `aldehyde-group.png` | BT-15 Ions, Formulas & Naming, BT-17 Diagrams & Images Index |
+| `alkanoic-acid-dimer.jpg` | 11 Chemistry of Carbon Compounds, BT-17 Diagrams & Images Index |
 | `amide-group.png` | BT-15 Ions, Formulas & Naming, BT-17 Diagrams & Images Index |
 | `amine-group.png` | BT-15 Ions, Formulas & Naming, BT-17 Diagrams & Images Index |
 | `aspirin-structure-functional-groups.png` | 11 Chemistry of Carbon Compounds, BT-17 Diagrams & Images Index |
@@ -81,6 +82,8 @@ Every image in `Attachments/` and where it is used. `![[name.png]]` works in any
 | `ester-group.png` | BT-15 Ions, Formulas & Naming, BT-17 Diagrams & Images Index |
 | `ice-hexagonal-structure.jpg` | 06 Microscopic World II, BT-17 Diagrams & Images Index |
 | `ketone-group.png` | BT-15 Ions, Formulas & Naming, BT-17 Diagrams & Images Index |
+| `nylon-66-condensation-equation.miora` | BT-17 Diagrams & Images Index |
+| `nylon-66-condensation-equation.png` | 11 Chemistry of Carbon Compounds, BT-17 Diagrams & Images Index |
 | `soapless-detergent-formation.png` | 11 Chemistry of Carbon Compounds, BT-17 Diagrams & Images Index |
 | `sodium-chloride-giant-ionic-structure.png` | 02 Microscopic World I, BT-17 Diagrams & Images Index |
 
