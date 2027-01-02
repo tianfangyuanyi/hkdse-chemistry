@@ -70,6 +70,8 @@ Every image in `Attachments/` and where it is used. `![[name.png]]` works in any
 
 | Image | Where used |
 | --- | --- |
+| `addition-polymers-expanded-ps-perspex.png` | 05 Fossil Fuels and Carbon Compounds |
+| `addition-polymers-pe-pp-pvc-ps.png` | 05 Fossil Fuels and Carbon Compounds |
 | `alcohol-classes.png` | BT-15 Ions, Formulas & Naming, BT-17 Diagrams & Images Index |
 | `aldehyde-group.png` | BT-15 Ions, Formulas & Naming, BT-17 Diagrams & Images Index |
 | `alkanoic-acid-dimer.jpg` | 11 Chemistry of Carbon Compounds, BT-17 Diagrams & Images Index |
