@@ -161,9 +161,6 @@ tags:
 | ethanal vs ethanol | Tollens' or Fehling's | ethanal positive; ethanol negative |
 | propan-2-ol vs propanone | sodium metal or acidified K₂Cr₂O₇ | alcohol: effervescence (H₂) / orange → green; ketone: no reaction |
 
-> \[!warning\] One tricky pair
-> Propan-2-ol and propanone both give a **yellow iodoform precipitate** (propan-2-ol is oxidised to propanone first). Distinguish them by **sodium metal** (the alcohol gives H₂, the ketone does not) or by **acidified K₂Cr₂O₇** (the alcohol turns orange → green, the ketone does not).
-
 ---
 
 ## 4. Important organic substances
