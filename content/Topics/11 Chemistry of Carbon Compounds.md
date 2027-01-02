@@ -220,8 +220,7 @@ tags:
 ## 5. Traps
 
 > \[!warning\] Where marks are lost
->
-> - "Conc. H₂SO₄ + acid + alcohol, heat" only — dilute H₂SO₄ gives the **reverse** (hydrolysis), not esterification.
+
 > - Esterification is **reversible**; alkaline hydrolysis goes to completion.
 > - Ester naming: alcohol first — ethyl ethanoate = ethanol + ethanoic acid.
 > - Carboxylic acid + NaHCO₃ → CO₂ (effervescence); alcohols do not react.
