@@ -1,8 +1,8 @@
 ---
 topic: 5
 title: Fossil Fuels and Carbon Compounds
-paper: Paper 1 · Part I (Topics I–VIII)
-textbook: Book 2B · Ch 20–23
+paper: "Paper 1 · Part I (Topics I–VIII)"
+textbook: "Book 2B · Ch 20–23"
 tags:
   - revision
   - compulsory
@@ -10,6 +10,7 @@ tags:
   - fossil-fuels
   - organic
 ---
+
 # 05 · Fossil Fuels and Carbon Compounds
 
 ## 1. Fossil fuels
@@ -184,14 +185,16 @@ Examples (any balanced alkane → alkane + alkene works):
 
 ### 4.1 Addition polymers you must know
 
-| Monomer | Polymer | Repeat unit | Uses |
-| --- | --- | --- | --- |
-| Ethene CH₂=CH₂ | Polyethene, PE (LDPE / HDPE) | –CH₂–CH₂– | bags, bottles, tubing, wrapping |
-| Propene CH₂=CHCH₃ | Polypropene, PP | –CH₂–CH(CH₃)– | ropes, crates, car parts |
-| Chloroethene CH₂=CHCl | Poly(chloroethene), PVC | –CH₂–CHCl– | pipes, cable insulation, flooring |
-| Phenylethene (styrene) C₆H₅CH=CH₂ | Polystyrene, PS | –CH₂–CH(C₆H₅)– | containers, packaging |
-| Styrene + blowing agent | Expanded polystyrene | — | cups, protective packaging |
-| Methyl methacrylate | Perspex (PMMA) | — | transparent panels, lenses |
+**PE / PP / PVC / PS** — structure, properties and uses:
+
+![[addition-polymers-pe-pp-pvc-ps.png]]
+
+**Expanded polystyrene & Perspex (PMMA)**:
+
+![[addition-polymers-expanded-ps-perspex.png]]
+
+> [!tip] LDPE vs HDPE
+> LDPE = branched chains, softens in boiling water, flexible (bags, film); HDPE = unbranched, packs closer → quite rigid, chemical-resistant, higher m.p. (bottles, buckets).
 
 > [!warning] Writing the repeat unit: C=C becomes a single C–C, the two spare bonds run out of the brackets, brackets and **n** at both ends.
 
@@ -227,9 +230,7 @@ Examples (any balanced alkane → alkane + alkene works):
 ## 6. Traps
 
 > [!warning] Where marks are lost
-> - Drawing repeating units: brackets
-> - Drawing structural formula of polymer: brackets + n
-> - Drawing monomer: just a molecule
+> - Drawing repeating units, brackets, structural formula of polymer, brackets + n, monomer, just a molecule
 
 ---
 **Related:** [[01 Planet Earth]] · [[11 Chemistry of Carbon Compounds]] · [[A3 Organic Reaction Map]] · [[A1 Formula Sheet]]
