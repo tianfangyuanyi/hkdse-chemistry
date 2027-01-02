@@ -34,6 +34,9 @@ if errorlevel 1 (
 echo [4/5] Committing and pushing to GitHub ...
 git add -A
 git commit -m "Update notes %DATE% %TIME%" >nul 2>&1 || echo Nothing new to commit - pushing anyway.
+git pull --rebase origin main
+if errorlevel 1 ( echo REBASE CONFLICT - a commit could not be replayed. Resolve it manually in this folder, then run: git push origin main
+  popd & pause & exit /b 1 )
 git push origin main
 if errorlevel 1 (
   echo PUSH FAILED - check internet / GitHub login ^(a browser window may pop up for sign-in^), then run this script again.
