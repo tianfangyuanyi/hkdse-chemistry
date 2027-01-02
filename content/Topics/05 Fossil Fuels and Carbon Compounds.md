@@ -227,10 +227,9 @@ Examples (any balanced alkane → alkane + alkene works):
 ## 6. Traps
 
 > [!warning] Where marks are lost
-> - Drawing 
-repeating units: brackets
-structural formula of polymer: brackets + n
-monomer: just a molecule
+> - Drawing repeating units: brackets
+> - Drawing structural formula of polymer: brackets + n
+> - Drawing monomer: just a molecule
 
 ---
 **Related:** [[01 Planet Earth]] · [[11 Chemistry of Carbon Compounds]] · [[A3 Organic Reaction Map]] · [[A1 Formula Sheet]]
