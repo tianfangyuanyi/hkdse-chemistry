@@ -77,7 +77,7 @@ tags:
 | 1° alcohol → carboxylic acid | CH₃CH₂CH₂OH → CH₃CH₂COOH | Cr₂O₇²⁻/H⁺, heat **under reflux** | oxidation |
 | 2° alcohol → ketone | CH₃CH(OH)CH₃ → CH₃COCH₃ | Cr₂O₇²⁻/H⁺, heat | oxidation |
 
-> \[!note\] Propene + HBr with hydrogen peroxide
+> [!note] Propene + HBr with hydrogen peroxide
 > When propene reacts with hydrogen bromide in the presence of hydrogen peroxide, **1-bromopropane** is the major product, as the reaction proceeds via a **different reaction mechanism** (free-radical addition; the peroxide effect — **anti-Markovnikov** addition).
 >
 > - Without peroxide: CH₃CH=CH₂ + HBr → **2-bromopropane** (major, Markovnikov)
@@ -89,13 +89,13 @@ tags:
 | Conversion | Example | Reagents and conditions | Type |
 | ----------------------------- | --------------------------------------- | ------------------------------------------------ | ----------------------------------- |
 | Aldehyde → carboxylic acid | CH₃CH₂CHO → CH₃CH₂COOH | Cr₂O₇²⁻/H⁺, heat, reflux | oxidation |
-| Aldehyde → 1° alcohol | CH₃CH₂CHO → CH₃CH₂CH₂OH | 1\. LiAlH₄, dry ether 2. H⁺(aq) **or** NaBH₄(aq) | reduction |
-| Ketone → 2° alcohol | CH₃COCH₃ → CH₃CH(OH)CH₃ | 1\. LiAlH₄, dry ether 2. H⁺(aq) **or** NaBH₄(aq) | reduction |
-| Carboxylic acid → 1° alcohol | CH₃CH₂COOH → CH₃CH₂CH₂OH | 1\. LiAlH₄, dry ether 2. H⁺(aq) | reduction |
+| Aldehyde → 1° alcohol | CH₃CH₂CHO → CH₃CH₂CH₂OH | 1. LiAlH₄, dry ether 2. H⁺(aq) **or** NaBH₄(aq) | reduction |
+| Ketone → 2° alcohol | CH₃COCH₃ → CH₃CH(OH)CH₃ | 1. LiAlH₄, dry ether 2. H⁺(aq) **or** NaBH₄(aq) | reduction |
+| Carboxylic acid → 1° alcohol | CH₃CH₂COOH → CH₃CH₂CH₂OH | 1. LiAlH₄, dry ether 2. H⁺(aq) | reduction |
 | Carboxylic acid → ester | CH₃CH₂COOH + CH₃CH₂OH → CH₃CH₂COOCH₂CH₃ | conc. H₂SO₄, heat | esterification |
-| Carboxylic acid → amide | CH₃CH₂COOH → CH₃CH₂CONH₂ | 1\. PCl₃ 2. NH₃ **or** NH₃, heat | amide formation |
+| Carboxylic acid → amide | CH₃CH₂COOH → CH₃CH₂CONH₂ | 1. PCl₃ 2. NH₃ **or** NH₃, heat | amide formation |
 | Ester → acid + alcohol | CH₃CH₂COOCH₂CH₃ ⇌ CH₃CH₂COOH + CH₃CH₂OH | H⁺(aq), heat | acid hydrolysis (reversible) |
-| Ester → carboxylate + alcohol | CH₃CH₂COOCH₂CH₃ → CH₃CH₂COO⁻ + CH₃CH₂OH | 1\. OH⁻(aq), heat 2. H⁺(aq) | alkaline hydrolysis (to completion) |
+| Ester → carboxylate + alcohol | CH₃CH₂COOCH₂CH₃ → CH₃CH₂COO⁻ + CH₃CH₂OH | 1. OH⁻(aq), heat 2. H⁺(aq) | alkaline hydrolysis (to completion) |
 
 ### 2.3 Amides — formation and hydrolysis
 
@@ -127,7 +127,7 @@ tags:
 
 ![[organic-reaction-map.png]]
 
-- **\[O\]** = acidified Cr₂O₇²⁻(aq)/H⁺(aq); **\[R1\]** = 1. LiAlH₄, dry ether → 2. H⁺(aq); **\[R2\]** = NaBH₄, water.
+- **[O]** = acidified Cr₂O₇²⁻(aq)/H⁺(aq); **[R1]** = 1. LiAlH₄, dry ether → 2. H⁺(aq); **[R2]** = NaBH₄, water.
 
 ### 2.7 Reaction map — the poster version
 
@@ -160,8 +160,6 @@ tags:
 | ethanal vs ethanol | Tollens' or Fehling's | ethanal positive; ethanol negative |
 | propan-2-ol vs propanone | sodium metal or acidified K₂Cr₂O₇ | alcohol: effervescence (H₂) / orange → green; ketone: no reaction |
 
-> \[!warning\] One tricky pair
-> Propan-2-ol and propanone both give a **yellow iodoform precipitate** (propan-2-ol is oxidised to propanone first). Distinguish them by **sodium metal** (the alcohol gives H₂, the ketone does not) or by **acidified K₂Cr₂O₇** (the alcohol turns orange → green, the ketone does not).
 
 ---
 
@@ -175,7 +173,7 @@ tags:
 **fat/oil + NaOH(aq) → soap + glycerol** (heat)
 - **Structure of a soap ion:** long **hydrocarbon tail** (hydrophobic, dissolves in oil/grease) + ionic **–COO⁻ head** (hydrophilic, dissolves in water).
 
-> \[!tip\] How soap cleans (3 marks)
+> [!tip] How soap cleans (3 marks)
 >
 > 1. The **hydrophobic tails** dissolve in the grease/oil droplet, while the **hydrophilic heads** stay in the water.
 > 2. Soap ions surround the droplet forming a **micelle**, which lifts the grease off the surface.
@@ -230,7 +228,7 @@ tags:
 
 ## 5. Traps
 
-> \[!warning\] Where marks are lost
+> [!warning] Where marks are lost
 
 > - Esterification is **reversible**; alkaline hydrolysis goes to completion.
 > - Ester naming: alcohol first — ethyl ethanoate = ethanol + ethanoic acid.
