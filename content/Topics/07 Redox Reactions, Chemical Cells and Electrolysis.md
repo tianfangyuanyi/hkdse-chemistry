@@ -28,7 +28,7 @@ tags:
 - Zn–Cu cell ≈ 1.1 V; two Zn electrodes → 0 V.
 - As the cell runs, reactants are used up → voltage/current falls → the cell is "flat".
 
-### 1.3 Chemical cells — extra points
+### 1.3 Chemical cells
 
 - **Zn–carbon dry cell**: the electrolyte is in the form of a **paste** (moist NH₄Cl/ZnCl₂ paste) — it is a primary cell.
 - **Secondary cell** can be **recharged** by passing electricity through it (electrical → chemical).
@@ -214,20 +214,35 @@ Other important ones: molten NaCl → Na + Cl₂; molten MgCl₂ → Mg + Cl₂;
 - **Brine + universal indicator**: near the anode the solution turns **red** first (acidic: Cl₂ + H₂O → HCl + HOCl) then **colourless very quickly** due to the **bleaching property of HOCl**.
 - Electrolysis of molten PbBr₂: **liquid bromine is denser than water → it sinks** (collect at the bottom).
 
-### 3.5 Industrial electrolysis — brine with a mercury cathode
+### 3.5 Brine with a mercury cathode
 
-| Electrode | Reaction |
-| --- | --- |
-| Cathode (Hg) | Na⁺(aq) + e⁻ → Na(s); Na(s) + Hg(l) → Na/Hg(l) (**sodium amalgam**) |
-| Anode (graphite) | 2Cl⁻(aq) → Cl₂(g) + 2e⁻ |
-| Amalgam with water | 2Na/Hg(l) + 2H₂O(l) → 2NaOH(aq) + H₂(g) + 2Hg(l) |
+Electrolyte: **concentrated** NaCl(aq); graphite anode (+), **mercury cathode** (−).
 
-- Electrolyte: **concentrated** NaCl(aq); Hg cathode dissolves Na (amalgam) so Na does **not** react with water; Hg is recycled.
-- Products: **Cl₂** (anode), **H₂** and **NaOH** (from amalgam decomposition).
+**At the cathode (mercury electrode)** — although Na⁺(aq) is a much weaker oxidizing agent than H⁺(aq), the use of **mercury** as the cathode favours the discharge of **Na⁺(aq)** ions: Na⁺(aq) ions are preferentially discharged (**reduced**) to form sodium metal, which immediately dissolves in the mercury cathode to give **sodium amalgam (Na/Hg)**:
+
+- Na⁺(aq) + e⁻ → Na(s) (**reduction**; oxidation number +1 → 0)
+- Na(s) + Hg(l) → Na/Hg(l) (**sodium amalgam**)
+
+**At the anode (graphite electrode)** — due to the **high concentration of Cl⁻(aq)** in the solution, Cl⁻(aq) ions are preferentially discharged (**oxidized**) to give chlorine gas as the main product:
+
+- 2Cl⁻(aq) → Cl₂(g) + 2e⁻ (**oxidation**; oxidation number −1 → 0)
+
+**Overall reaction** — combination of the two half-equations:
+
+- 2Hg(l) + 2Na⁺(aq) + 2Cl⁻(aq) → 2Na/Hg(l) + Cl₂(g)
+
+**Amalgam decomposition** — releases NaOH and H₂; the mercury is recycled:
+
+- 2Na/Hg(l) + 2H₂O(l) → 2NaOH(aq) + H₂(g) + 2Hg(l)
+
+- Products: **Cl₂** (anode), **H₂** and **NaOH** (from amalgam decomposition); Hg is recycled.
+- Electrolyte must be **concentrated**: the high [Cl⁻] is why Cl⁻ — not OH⁻/H₂O — is discharged at the anode.
+
+> [!note] Exception to preferential discharge
+> With a **mercury cathode**, Na⁺ is discharged even though it is a much weaker oxidizing agent than H⁺ — the **electrode material** changes the selectivity (Na dissolves in the Hg instead of reacting with water).
 
 ![[mercury-cathode-cell-chlor-alkali.png]]
 
-![[mercury-cathode-cell-electrode-reactions.png]]
 
 ### 3.6 Electroplating
 

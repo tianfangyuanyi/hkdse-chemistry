@@ -256,7 +256,7 @@ All the equations in one place — symbolic, ionic and half-equations. State sym
 | CuSO₄, graphite electrodes | Cu²⁺ + 2e⁻ → Cu | 2H₂O → O₂ + 4H⁺ + 4e⁻ | 2CuSO₄ + 2H₂O → 2Cu + O₂ + 2H₂SO₄ |
 | CuSO₄, Cu electrodes | Cu²⁺ + 2e⁻ → Cu (Cu deposited) | Cu → Cu²⁺ + 2e⁻ (Cu dissolves) | no net change; Cu transferred anode → cathode |
 | Dilute H₂SO₄ (acidified water) | 2H⁺ + 2e⁻ → H₂ | 2H₂O → O₂ + 4H⁺ + 4e⁻ | 2H₂O → 2H₂ + O₂ |
-| Brine, Hg cathode | Na⁺ + e⁻ → Na; Na + Hg → Na/Hg | 2Cl⁻ → Cl₂ + 2e⁻ | amalgam + water: 2Na/Hg + 2H₂O → 2NaOH + H₂ + 2Hg |
+| Brine, Hg cathode | Na⁺ + e⁻ → Na; Na + Hg → Na/Hg | 2Cl⁻ → Cl₂ + 2e⁻ | overall: 2Hg + 2Na⁺ + 2Cl⁻ → 2Na/Hg + Cl₂; then amalgam + water: 2Na/Hg + 2H₂O → 2NaOH + H₂ + 2Hg |
 | Silver electroplating (KAg(CN)₂) | Ag⁺ + e⁻ → Ag (object = cathode) | Ag → Ag⁺ + e⁻ (Ag anode) | Ag transferred to object |
 
 ### Hydrogen–oxygen fuel cell (alkaline)
