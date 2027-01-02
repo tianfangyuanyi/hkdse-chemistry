@@ -30,7 +30,8 @@ content:
         type: string
         list: true
       - name: body
-        type: rich-text
+        type: text
+        description: "Raw Markdown source (Obsidian syntax: ![[image.png]], > [!tip], tables). Edit the text directly so embeds and tables are saved unchanged."
 
   - name: by_type
     label: By Type 分类笔记
@@ -49,7 +50,8 @@ content:
         type: string
         list: true
       - name: body
-        type: rich-text
+        type: text
+        description: "Raw Markdown source (Obsidian syntax: ![[image.png]], > [!tip], tables). Edit the text directly so embeds and tables are saved unchanged."
 
   - name: topics
     label: Topics 01–12
@@ -72,7 +74,8 @@ content:
         type: string
         list: true
       - name: body
-        type: rich-text
+        type: text
+        description: "Raw Markdown source (Obsidian syntax: ![[image.png]], > [!tip], tables). Edit the text directly so embeds and tables are saved unchanged."
 
   - name: toolkit
     label: Toolkit A1–A4
@@ -89,4 +92,5 @@ content:
         type: string
         list: true
       - name: body
-        type: rich-text
+        type: text
+        description: "Raw Markdown source (Obsidian syntax: ![[image.png]], > [!tip], tables). Edit the text directly so embeds and tables are saved unchanged."

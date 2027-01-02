@@ -20,7 +20,7 @@ tags:
 | Haloalkane | CₙH₂ₙ₊₁X | **–X** (F, Cl, Br, I) | CH₃Cl, CH₃CH₂Br | halo- … -ane |
 | Alcohol | CₙH₂ₙ₊₁OH | **–OH** | CH₃OH, CH₃CH₂OH | -ol |
 | Aldehyde | CₙH₂ₙO | **–CHO** | HCHO (methanal), CH₃CHO (ethanal) | -al |
-| Ketone | CₙH₂ₙO (n ≥ 3) | **&gt;C=O** between two carbons | CH₃COCH₃ (propanone) | -one |
+| Ketone | CₙH₂ₙO (n ≥ 3) | **>C=O** between two carbons | CH₃COCH₃ (propanone) | -one |
 | Carboxylic acid | CₙH₂ₙO₂ | **–COOH** | HCOOH (methanoic), CH₃COOH (ethanoic) | -oic acid |
 | Ester | CₙH₂ₙO₂ (n ≥ 2) | **–COO–** | HCOOCH₃ (methyl methanoate), CH₃COOC₂H₅ (ethyl ethanoate) | alkyl …-oate |
 
@@ -37,10 +37,9 @@ tags:
 - Comparing **cis** and **trans** isomers: the *trans* isomer is more **symmetrical / rod-like** → packs more closely → **stronger van der Waals' forces** → usually a **higher melting point**; the *cis* isomer is bent (and more polar) → poorer packing → **lower m.p.**
 - **However, for cis-trans isomers with polar bonds, cis will have a higher b.p. than trans as cis is polar and trans isn't**
 
-!\[\[cis-trans-melting-points.png\]\]
+![[cis-trans-melting-points.png]]
 
-### cis                                                                  trans
-
+*cis (left) · trans (right)*
 ### 1.3 Enantiomers — the quick test
 
 - For a molecule with **one chiral centre**: **swap two groups** on the chiral carbon, and count the swaps:
@@ -52,7 +51,7 @@ tags:
 
 ### 1.4 Types of isomerism — the chart
 
-!\[\[isomer-classification-chart.png\]\]
+![[isomer-classification-chart.png]]
 
 - **Isomers**: same molecular formula, different structures or different spatial arrangements of atoms.
 - **Structural isomers** (different connectivity): **chain**, **position**, **functional group**.
@@ -103,13 +102,13 @@ tags:
 - **Formation from acid**: RCOOH + NH₃ → RCOO⁻NH₄⁺ →(Δ) **RCONH₂ + H₂O**.
 - **Acid hydrolysis of an N-substituted amide**: RCONHR′ + H₂O + H⁺ →(Δ) **RCOOH + R′NH₃⁺**.
 
-!\[\[acid-hydrolysis-n-methylethanamide.png\]\]
+![[acid-hydrolysis-n-methylethanamide.png]]
 
 - **Alkaline hydrolysis of an N-substituted amide**: RCONHR′ + OH⁻ →(Δ) **RCOO⁻ + R′NH₂**.
 
 ### 2.4 Reaction notes — reflux, elimination, oxidation temperature
 
-!\[\[alkanoic-acid-dimer.jpg\]\]
+![[alkanoic-acid-dimer.jpg]]
 
 - **Alkane** is the **least dense** among hydrocarbons of the same carbon number (less dense than water).
 - **Heat under reflux** when the product has a **low boiling point** yet needs **long heating** (small haloalkanes) — reflux lets you boil without losing the product.
@@ -122,23 +121,23 @@ tags:
 - A molecule with **–OH and –COOH** on the same chain can esterify with **itself** → cyclic ester (lactone).
 - 4-Hydroxypentanoic acid ⇌ (OH⁻(aq), heat then H⁺(aq)) ⇌ (conc. H₂SO₄, heat) → 5-methyloxolan-2-one + H₂O.
 
-!\[\[lactone-formation-4-hydroxypentanoic-acid.png\]\]
+![[lactone-formation-4-hydroxypentanoic-acid.png]]
 
-### 2.6 The reaction map — with reagents \[O\], \[R1\], \[R2\]
+### 2.6 The reaction map — with reagents [O], [R1], [R2]
 
-!\[\[organic-reaction-map.png\]\]
+![[organic-reaction-map.png]]
 
 - **\[O\]** = acidified Cr₂O₇²⁻(aq)/H⁺(aq); **\[R1\]** = 1. LiAlH₄, dry ether → 2. H⁺(aq); **\[R2\]** = NaBH₄, water.
 
 ### 2.7 Reaction map — the poster version
 
-!\[\[organic-reaction-map-with-reagents.png\]\]
+![[organic-reaction-map-with-reagents.png]]
 
 ---
 
 ## 3. Distinguishing tests — the decision table
 
-| Test | Reagent &amp; condition | Positive result | What it identifies |
+| Test | Reagent & condition | Positive result | What it identifies |
 | -------------------------------------------- | ----------------------- | ----------------------------- | -------------------------------------------------------------------- |
 | Bromine water | dark, room temp | orange-brown → **colourless** | **C=C** (alkene) |
 | Acidified KMnO₄ | room temp | purple → colourless | alkene, aldehyde, primary/secondary alcohols (oxidised) |
@@ -160,6 +159,9 @@ tags:
 | ethanol vs ethanoic acid | blue litmus / NaHCO₃ | acid turns litmus red / gives CO₂ |
 | ethanal vs ethanol | Tollens' or Fehling's | ethanal positive; ethanol negative |
 | propan-2-ol vs propanone | sodium metal or acidified K₂Cr₂O₇ | alcohol: effervescence (H₂) / orange → green; ketone: no reaction |
+
+> \[!warning\] One tricky pair
+> Propan-2-ol and propanone both give a **yellow iodoform precipitate** (propan-2-ol is oxidised to propanone first). Distinguish them by **sodium metal** (the alcohol gives H₂, the ketone does not) or by **acidified K₂Cr₂O₇** (the alcohol turns orange → green, the ketone does not).
 
 ---
 
@@ -191,7 +193,7 @@ tags:
   1. **sulphonation**: + conc. H₂SO₄ → alkylbenzenesulphonic acid (−H₂O);
   2. **neutralisation**: + NaOH → **sodium alkylbenzenesulphonate** (−H₂O).
 
-!\[\[soapless-detergent-formation.png\]\]
+![[soapless-detergent-formation.png]]
 
 - **Tail length**: a **short** tail dissolves well in **water**; a **long** tail (**12–20 C**) dissolves well in **oil**.
 - Soapless detergent works in **hard water** (Ca²⁺/Mg²⁺ do not form scum with the sulphonate head).
@@ -201,7 +203,19 @@ tags:
 - **Nylon 6,6**: the numbers give the **number of carbon atoms** in the monomer — **6** in the **diamine** (hexamethylenediamine) and **6** in the **dioic acid** (hexanedioic acid).
 - The diacid can be replaced by the corresponding **diacyl dichloride** — **hexanedioyl dichloride** (faster, no water eliminated; gives HCl):
 
-!\[\[hexanedioyl-dichloride.png\]\]
+![[hexanedioyl-dichloride.png]]
+
+**Formation of nylon 6,6** — hexanedioic acid + hexane-1,6-diamine (condensation polymerisation):
+
+![[nylon-66-condensation-equation.png]]
+
+**PET** — poly(ethylene terephthalate), from benzene-1,4-dicarboxylic acid + ethane-1,2-diol (the monomers' functional groups are highlighted: –COOH green, –OH pink):
+
+![[pet-condensation-equation.png]]
+
+> [!note] 2n H₂O vs 2n−1 H₂O
+> Note that in newest DSE syllabus writing **2n H₂O** is better than **2n-1** in the textbook.
+
 
 ### 4.4 Aspirin — acetylsalicylic acid (extension)
 
@@ -210,7 +224,7 @@ tags:
 - –COOH reacts with Na₂CO₃ / NaOH (effervescence with carbonate); ester hydrolyses in acid or alkali.
 - Use: analgesic (pain), antipyretic (fever), anti-inflammatory.
 
-!\[\[aspirin-structure-functional-groups.png\]\]
+![[aspirin-structure-functional-groups.png]]
 
 ---
 

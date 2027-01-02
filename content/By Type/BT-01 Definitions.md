@@ -82,10 +82,10 @@ Every definition in the compulsory part, grouped so you can revise "state the de
 | --- | --- | --- |
 | Homologous series | family with the same general formula and functional group; successive members differ by CH₂ | [[05 Fossil Fuels and Carbon Compounds#2.1 Homologous series — master table\|T5]] |
 | Functional group | atom or group of atoms that gives a compound its characteristic reactions | [[11 Chemistry of Carbon Compounds#1. Homologous series and functional groups\|T11]] |
-| Structural isomer | same molecular formula, different structural formula (connectivity) | [[11 Chemistry of Carbon Compounds#1.2 Isomerism\|T11]] |
-| Stereoisomer | same connectivity, different spatial arrangement | [[11 Chemistry of Carbon Compounds#1.5 Types of isomerism — the chart\|T11]] |
-| Cis–trans isomerism | stereoisomerism from restricted rotation about C=C (each C carries two different groups) | [[11 Chemistry of Carbon Compounds#1.3 Cis–trans and melting point\|T11]] |
-| Enantiomers | non-superimposable mirror images (molecule with a chiral carbon bearing 4 different groups) | [[11 Chemistry of Carbon Compounds#1.4 Enantiomers — the quick test\|T11]] |
+| Structural isomer | same molecular formula, different structural formula (connectivity) | [[11 Chemistry of Carbon Compounds#1.4 Types of isomerism — the chart\|T11]] |
+| Stereoisomer | same connectivity, different spatial arrangement | [[11 Chemistry of Carbon Compounds#1.4 Types of isomerism — the chart\|T11]] |
+| Cis–trans isomerism | stereoisomerism from restricted rotation about C=C (each C carries two different groups) | [[11 Chemistry of Carbon Compounds#1.2 Cis–trans and melting point\|T11]] |
+| Enantiomers | non-superimposable mirror images (molecule with a chiral carbon bearing 4 different groups) | [[11 Chemistry of Carbon Compounds#1.3 Enantiomers — the quick test\|T11]] |
 | Cracking | breaking large hydrocarbon molecules into smaller (more useful) ones by heat / catalyst | [[05 Fossil Fuels and Carbon Compounds#1.6 Cracking\|T5]] |
 | Fractional distillation | separation by different boiling points using a fractionating column | [[05 Fossil Fuels and Carbon Compounds#1.3 Petroleum — fractional distillation\|T5]] |
 | Substitution | an atom/group replaced by another | [[11 Chemistry of Carbon Compounds#2.1 Alkanes, alkenes, haloalkanes and alcohols — reagents and conditions\|T11]] |
@@ -111,8 +111,8 @@ Every definition in the compulsory part, grouped so you can revise "state the de
 | Cathode | electrode where reduction occurs (cations → cathode) | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.1 Principles\|T7]] |
 | Electrolyte | molten or aqueous compound that conducts because its ions are free to move | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.1 Principles\|T7]] |
 | Preferential discharge | when several ions are present, the "easier" one is discharged: selectivity depends on product / reactivity / concentration | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.3 Preferential discharge (aqueous solutions)\|T7]] |
-| Fuel cell | cell that converts chemical energy of a fuel (H₂) and O₂ directly into electrical energy | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.6 Hydrogen–oxygen fuel cell\|T7]] |
-| Electroplating | coating an object with a metal by electrolysis (object = cathode) | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.7 Electroplating\|T7]] |
+| Fuel cell | cell that converts chemical energy of a fuel (H₂) and O₂ directly into electrical energy | [[07 Redox Reactions, Chemical Cells and Electrolysis#1.4 Hydrogen–oxygen fuel cell\|T7]] |
+| Electroplating | coating an object with a metal by electrolysis (object = cathode) | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.6 Electroplating\|T7]] |
 | Periodic trend | gradual change in properties across a period / down a group (atomic radius, electronegativity, reactivity) | [[12 Patterns in the Chemical World#1.2 Trends across the period\|T12]] |
 | Transition metal | d-block metal with variable oxidation states, coloured ions, catalytic activity, complex formation | [[12 Patterns in the Chemical World#4. Transition metals\|T12]] |
 | Complex ion | central metal ion surrounded by ligands (molecules/ions) bonded by dative covalent bonds | [[12 Patterns in the Chemical World#4.3 Complex ions\|T12]] |

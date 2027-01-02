@@ -199,8 +199,12 @@ All the equations in one place — symbolic, ionic and half-equations. State sym
 
 | Polymer | Equation |
 | --- | --- |
-| Nylon 6,6 | n H₂N(CH₂)₆NH₂ + n HOOC(CH₂)₄COOH → [–NH(CH₂)₆NHCO(CH₂)₄CO–]ₙ + 2n H₂O (approx: lose n H₂O per unit) |
+| Nylon 6,6 | n H₂N(CH₂)₆NH₂ + n HOOC(CH₂)₄COOH → [–NH(CH₂)₆NHCO(CH₂)₄CO–]ₙ + **2n H₂O** |
+| PET | n HOOC–C₆H₄–COOH + n HOCH₂CH₂OH → [–OC–C₆H₄–CO–OCH₂CH₂–O–]ₙ + **2n H₂O** |
 | Nylon 6,6 from diacyl chloride | n H₂N(CH₂)₆NH₂ + n ClCO(CH₂)₄COCl → polymer + 2n HCl |
+
+> [!note] 2n H₂O vs 2n−1 H₂O
+> Note that in newest DSE syllabus writing **2n H₂O** is better than **2n-1** in the textbook (the textbook's 2n−1 counts the one unreacted end group on a single chain).
 
 ### Soapless detergent
 
