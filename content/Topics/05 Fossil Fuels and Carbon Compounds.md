@@ -1,8 +1,8 @@
 ---
 topic: 5
 title: Fossil Fuels and Carbon Compounds
-paper: "Paper 1 · Part I (Topics I–VIII)"
-textbook: "Book 2B · Ch 20–23"
+paper: Paper 1 · Part I (Topics I–VIII)
+textbook: Book 2B · Ch 20–23
 tags:
   - revision
   - compulsory
@@ -10,7 +10,6 @@ tags:
   - fossil-fuels
   - organic
 ---
-
 # 05 · Fossil Fuels and Carbon Compounds
 
 ## 1. Fossil fuels
@@ -228,7 +227,10 @@ Examples (any balanced alkane → alkane + alkene works):
 ## 6. Traps
 
 > [!warning] Where marks are lost
-> - Drawing repeating units, brackets, structural formula of polymer, brackets + n, monomer, just a molecule
+> - Drawing 
+repeating units: brackets
+structural formula of polymer: brackets + n
+monomer: just a molecule
 
 ---
 **Related:** [[01 Planet Earth]] · [[11 Chemistry of Carbon Compounds]] · [[A3 Organic Reaction Map]] · [[A1 Formula Sheet]]
