@@ -13,16 +13,14 @@ set "SITE=C:\Users\frank\Documents\HKDSE-Chemistry-Site"
 rem --- pick a Node.js installation that actually ships npx ---
 rem (PATH order may point to a stale Node folder without npx)
 set "NODEDIR="
-if exist "C:\Users\frank\.workbuddy\binaries\node\versions\22.23.4-6\npx.cmd" set "NODEDIR=C:\Users\frank\.workbuddy\binaries\node\versions\22.23.4-6"
-if not defined NODEDIR for /d %%D in ("C:\Users\frank\.workbuddy\binaries\node\versions\*") do if exist "%%D\npx.cmd" set "NODEDIR=%%D"
+if exist "%~dp0runtime\node\npx.cmd" set "NODEDIR=%~dp0runtime\node"
 if not defined NODEDIR if exist "C:\Program Files\nodejs\npx.cmd" set "NODEDIR=C:\Program Files\nodejs"
-if not defined NODEDIR for /d %%D in ("%LOCALAPPDATA%\hermes\node\*") do if exist "%%D\npx.cmd" set "NODEDIR=%%D"
 if not defined NODEDIR (
   echo ERROR: no Node.js installation with npx was found on this PC.
   pause
   exit /b 1
 )
-set "PATH=%NODEDIR%;%PATH%"
+set "PATH=%NODEDIR%;C:\Program Files\Git\cmd;%PATH%"
 
 echo [1/5] Copying notes from vault to site content ...
 if not exist "%VAULT%\Topics" ( echo ERROR: vault folder not found: %VAULT% & pause & exit /b 1 )
