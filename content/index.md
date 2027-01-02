@@ -137,6 +137,12 @@ Open **[[00 By Type]]** to browse every classification dimension:
 
 ## 6. How to share this vault
 
+> [!success] 一键发布（推荐日常用法）
+> 改完笔记后，双击 **`C://Users//frank//Documents//HKDSE-Chemistry-Site//publish.cmd`**：脚本会自动把本 vault 的改动同步到网站内容、重建脑图、构建站点并推送到 GitHub；约 1–2 分钟后 https://tianfangyuanyi.github.io/hkdse-chemistry/ 自动更新。首次推送若弹出 GitHub 登录窗口，登录一次即可。
+
+> [!success] 一键发布（推荐日常用法）
+> 改完笔记后，双击 **`C://Users//frank//Documents//HKDSE-Chemistry-Site//publish.cmd`**：脚本会自动把本 vault 的改动同步到网站内容、重建脑图、构建站点并推送到 GitHub；约 1–2 分钟后 https://tianfangyuanyi.github.io/hkdse-chemistry/ 自动更新。首次推送若弹出 GitHub 登录窗口，登录一次即可。
+
 > [!success] Live website (Quartz + GitHub Pages)
 > **https://tianfangyuanyi.github.io/hkdse-chemistry/** — built from the `quartz-site/` folder (same notes, same `Attachments/`). Source repo: `https://github.com/tianfangyuanyi/hkdse-chemistry`. To update: copy the changed `.md` / images into `quartz-site/content/`, then `git add -A && git commit -m "update" && git push` (GitHub Actions rebuilds the site automatically).
 
