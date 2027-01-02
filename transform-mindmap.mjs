@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from "fs"
 import { slug } from "github-slugger"
 
-const SRC = "../HKDSE-Chemistry-Quick-Revision/00 Mind Map.html"
+const SRC = "C:/Users/frank/Documents/HKDSE-Chemistry-Quick-Revision/00 Mind Map.html"
 const DST = "quartz/static/mindmap.html"
 const BASE = "https://tianfangyuanyi.github.io/hkdse-chemistry/"
 
