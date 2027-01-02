@@ -18,9 +18,9 @@ Every "state a use of…" and every "property → use" link.
 | Ar | welding shield gas, light bulbs | inert noble gas | [[01 Planet Earth#3.1 Composition of clean, dry air (by volume)\|T1]] |
 | He | balloons, airships | low density, inert | [[01 Planet Earth#3.1 Composition of clean, dry air (by volume)\|T1]] |
 | CO₂ | fizzy drinks, fire extinguishers, dry ice | non-flammable, sublimes | [[01 Planet Earth#3.1 Composition of clean, dry air (by volume)\|T1]] |
-| H₂ | fuel, ammonia manufacture, margarine | flammable; high energy per gram | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.6 Hydrogen–oxygen fuel cell\|T7]] |
-| Cl₂ | water disinfection, bleach, PVC manufacture | oxidising, bleaching | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.10 Applications of electrolysis\|T7]] |
-| NaOH | soap, drain cleaner, paper, neutralising acidic effluent | strong alkali | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.10 Applications of electrolysis\|T7]] |
+| H₂ | fuel, ammonia manufacture, margarine | flammable; high energy per gram | [[07 Redox Reactions, Chemical Cells and Electrolysis#1.4 Hydrogen–oxygen fuel cell\|T7]] |
+| Cl₂ | water disinfection, bleach, PVC manufacture | oxidising, bleaching | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.9 Applications of electrolysis\|T7]] |
+| NaOH | soap, drain cleaner, paper, neutralising acidic effluent | strong alkali | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.9 Applications of electrolysis\|T7]] |
 | HCl | cleaning rusty steel, pH regulation, reactions | strong acid | [[04 Acids and Bases#1.2 Common acids and alkalis\|T4]] |
 | H₂SO₄ | car batteries, fertilisers, detergents, dyes | strong acid, non-volatile | [[04 Acids and Bases#1.2 Common acids and alkalis\|T4]] |
 | HNO₃ | fertilisers (NH₄NO₃), explosives, etching | strong acid / oxidising | [[04 Acids and Bases#1.2 Common acids and alkalis\|T4]] |
@@ -95,12 +95,12 @@ Every "state a use of…" and every "property → use" link.
 
 | Device | Use | Source |
 | --- | --- | --- |
-| dry cell / alkaline cell | torches, clocks, toys | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.11 Secondary cells — rechargeable cells\|T7]] |
-| lead-acid accumulator | car batteries | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.11 Secondary cells — rechargeable cells\|T7]] |
-| NiMH | portable devices | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.11 Secondary cells — rechargeable cells\|T7]] |
-| lithium-ion | phones, laptops, electric vehicles | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.11 Secondary cells — rechargeable cells\|T7]] |
-| fuel cell | buses, cars, spacecraft | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.6 Hydrogen–oxygen fuel cell\|T7]] |
-| electroplating | jewellery, cutlery, corrosion protection | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.7 Electroplating\|T7]] |
+| dry cell / alkaline cell | torches, clocks, toys | [[07 Redox Reactions, Chemical Cells and Electrolysis#1.5 Secondary cells — rechargeable cells\|T7]] |
+| lead-acid accumulator | car batteries | [[07 Redox Reactions, Chemical Cells and Electrolysis#1.5 Secondary cells — rechargeable cells\|T7]] |
+| NiMH | portable devices | [[07 Redox Reactions, Chemical Cells and Electrolysis#1.5 Secondary cells — rechargeable cells\|T7]] |
+| lithium-ion | phones, laptops, electric vehicles | [[07 Redox Reactions, Chemical Cells and Electrolysis#1.5 Secondary cells — rechargeable cells\|T7]] |
+| fuel cell | buses, cars, spacecraft | [[07 Redox Reactions, Chemical Cells and Electrolysis#1.4 Hydrogen–oxygen fuel cell\|T7]] |
+| electroplating | jewellery, cutlery, corrosion protection | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.6 Electroplating\|T7]] |
 | anodised aluminium | phone cases, window frames, cookware | [[03 Metals#4.6 Anodisation of aluminium\|T3]] |
 | sacrificial protection | ship hulls, underground pipes, galvanised steel | [[03 Metals#4.5 Methods of rust prevention\|T3]] |
 

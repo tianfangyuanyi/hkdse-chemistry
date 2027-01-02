@@ -64,7 +64,7 @@ Pollutants, causes, effects, treatments — the "green chemistry" marks.
 | heavy metal ions (Ni²⁺, Cu²⁺, Sn²⁺) | add iron powder → displaced as metal; or add NaOH → precipitate hydroxide |
 | Cr₂O₇²⁻ | reduce to Cr³⁺ with sodium sulphite in acid → precipitate Cr(OH)₃ with NaOH |
 | cyanides | highly toxic; acid + CN⁻ → HCN(g) — never acidify; destroy or avoid |
-| Source | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.9 Environmental impact of the electroplating industry\|T7]] |
+| Source | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.8 Environmental impact of the electroplating industry\|T7]] |
 
 ## Air pollution from industrial processes
 
@@ -85,8 +85,8 @@ Pollutants, causes, effects, treatments — the "green chemistry" marks.
 | renewable feedstock | bioethanol, biodiesel from plants | [[05 Fossil Fuels and Carbon Compounds#1.8 Alternative fuels\|T5]] |
 | biodegradability | modern soapless detergents branched → linear = biodegradable | [[11 Chemistry of Carbon Compounds#4.2 Soapless detergents\|T11]] |
 | recycling | plastics recycling vs incineration (CO₂, toxic fumes if PVC) | [[05 Fossil Fuels and Carbon Compounds#4.2 Polymers — extra points\|T5]] |
-| energy efficiency | fuel cells (no combustion), cogeneration, heat recovery | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.6 Hydrogen–oxygen fuel cell\|T7]] |
-| waste minimisation | catalytic converters, flue-gas desulphurisation, neutralisation, recovery of metals | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.9 Environmental impact of the electroplating industry\|T7]] |
+| energy efficiency | fuel cells (no combustion), cogeneration, heat recovery | [[07 Redox Reactions, Chemical Cells and Electrolysis#1.4 Hydrogen–oxygen fuel cell\|T7]] |
+| waste minimisation | catalytic converters, flue-gas desulphurisation, neutralisation, recovery of metals | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.8 Environmental impact of the electroplating industry\|T7]] |
 | alternative energy | solar, wind, hydro, hydrogen | [[05 Fossil Fuels and Carbon Compounds#1.8 Alternative fuels\|T5]] |
 
 ## Plastics and environment

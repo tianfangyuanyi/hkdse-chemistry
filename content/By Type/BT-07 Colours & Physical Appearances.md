@@ -58,7 +58,7 @@ Everything the eye tells you: flames, ions, solids, gases, flames, indicator col
 | Ag (Tollens') | silver mirror | [[11 Chemistry of Carbon Compounds#3. Distinguishing tests — the decision table\|T11]] |
 | CHI₃ (iodoform) | yellow | [[11 Chemistry of Carbon Compounds#3. Distinguishing tests — the decision table\|T11]] |
 | 2,4-DNPH derivative | orange-yellow | [[11 Chemistry of Carbon Compounds#3. Distinguishing tests — the decision table\|T11]] |
-| Ni(OH)₂, Cr(OH)₃ (waste treatment) | green | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.9 Environmental impact of the electroplating industry\|T7]] |
+| Ni(OH)₂, Cr(OH)₃ (waste treatment) | green | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.8 Environmental impact of the electroplating industry\|T7]] |
 
 ## Solids, oxides and salts
 

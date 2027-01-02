@@ -24,12 +24,12 @@ Every process, with raw materials, conditions, equations, products and the "why 
 | Contact process | S / SO₂, air, water | H₂SO₄ | 450 °C, 1–2 atm, V₂O₅; SO₃ absorbed in conc. H₂SO₄ | [[10 Chemical Equilibrium#4.2 Contact process — sulphuric acid\|T10]] |
 | Chlor-alkali (brine, Hg cathode) | concentrated NaCl(aq) | Cl₂, H₂, NaOH | graphite anode, Hg cathode, electrolysis | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.5 Industrial electrolysis — brine with a mercury cathode\|T7]] |
 | Chlor-alkali (membrane cell) | brine | Cl₂, H₂, NaOH | ion-exchange membrane | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.4 Electrolysis — extra points\|T7]] |
-| Hydrogen–oxygen fuel cell | H₂, O₂ | electricity + water | porous Pt/Ni electrodes, KOH(aq) electrolyte | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.6 Hydrogen–oxygen fuel cell\|T7]] |
+| Hydrogen–oxygen fuel cell | H₂, O₂ | electricity + water | porous Pt/Ni electrodes, KOH(aq) electrolyte | [[07 Redox Reactions, Chemical Cells and Electrolysis#1.4 Hydrogen–oxygen fuel cell\|T7]] |
 | Addition polymerisation | ethene, propene, chloroethene, styrene | PE, PP, PVC, PS | high pressure / Ziegler–Natta catalyst | [[05 Fossil Fuels and Carbon Compounds#4.1 Addition polymers you must know\|T5]] |
 | Nylon 6,6 | hexamethylenediamine + adipic acid | polyamide | heat / diacyl dichloride route | [[11 Chemistry of Carbon Compounds#4.3 Condensation polymerisation — Nylon 6,6\|T11]] |
 | Soap (saponification) | fat/oil + NaOH | soap + glycerol | heat | [[11 Chemistry of Carbon Compounds#4.1 Soaps and detergents\|T11]] |
 | Soapless detergent | alkylbenzene + conc. H₂SO₄ then NaOH | sodium alkylbenzenesulphonate | sulphonation then neutralisation | [[11 Chemistry of Carbon Compounds#4.2 Soapless detergents\|T11]] |
-| Electroplating | object + plating metal salt | coated object | object = cathode; electrolyte contains plating ion; low current | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.7 Electroplating\|T7]] |
+| Electroplating | object + plating metal salt | coated object | object = cathode; electrolyte contains plating ion; low current | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.6 Electroplating\|T7]] |
 | Lead from galena | PbS, air, coke | Pb | roast then reduce with carbon | [[03 Metals#1.8 Lead from galena\|T3]] |
 
 ## Condition → reason (the "why" marks)
@@ -50,9 +50,9 @@ Every process, with raw materials, conditions, equations, products and the "why 
 | Contact: SO₃ dissolved in conc. H₂SO₄ not water | avoids corrosive acid mist | [[10 Chemical Equilibrium#4.2 Contact process — sulphuric acid\|T10]] |
 | brine must be concentrated | ensures Cl⁻ discharged at anode (dilute → O₂) | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.3 Preferential discharge (aqueous solutions)\|T7]] |
 | Hg cathode (chlor-alkali) | Na dissolves in Hg (amalgam) instead of reacting with water | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.5 Industrial electrolysis — brine with a mercury cathode\|T7]] |
-| fuel cell alkaline electrolyte | provides OH⁻; conduction | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.6 Hydrogen–oxygen fuel cell\|T7]] |
-| low current in electroplating | slow deposition → smoother, more uniform coating | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.8 Electroplating — the practical details\|T7]] |
-| cyanide electrolyte in silver plating | keeps [Ag⁺] low → even coating | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.8 Electroplating — the practical details\|T7]] |
+| fuel cell alkaline electrolyte | provides OH⁻; conduction | [[07 Redox Reactions, Chemical Cells and Electrolysis#1.4 Hydrogen–oxygen fuel cell\|T7]] |
+| low current in electroplating | slow deposition → smoother, more uniform coating | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.7 Electroplating — the practical details\|T7]] |
+| cyanide electrolyte in silver plating | keeps [Ag⁺] low → even coating | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.7 Electroplating — the practical details\|T7]] |
 | cracking temperature | breaks C–C bonds; gives alkenes + smaller alkanes + H₂ | [[05 Fossil Fuels and Carbon Compounds#1.6 Cracking\|T5]] |
 | chlorination of water | kills bacteria (Cl₂ + H₂O → HClO), residual disinfectant | [[01 Planet Earth#4.4 Water treatment (brief)\|T1]] |
 | fluoridation | reduces tooth decay | [[01 Planet Earth#4.4 Water treatment (brief)\|T1]] |

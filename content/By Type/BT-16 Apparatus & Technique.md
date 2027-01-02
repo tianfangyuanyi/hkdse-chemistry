@@ -68,7 +68,7 @@ Apparatus names, their use, and the technique marks that go with them.
 | weighing by difference | weigh container before and after | [[A4 Exam Technique and Traps#5. Calculation hygiene (easy marks)\|A4]] |
 | flame test | clean wire in conc. HCl; non-luminous flame | [[03 Metals#2.9 Flame test — identifying metal ions\|T3]] |
 | electrolysis | clean electrodes; check polarity; DC supply | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.1 Principles\|T7]] |
-| electroplating | object = cathode; anode = plating metal; low current | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.7 Electroplating\|T7]] |
+| electroplating | object = cathode; anode = plating metal; low current | [[07 Redox Reactions, Chemical Cells and Electrolysis#3.6 Electroplating\|T7]] |
 | anodisation | Al object = anode; rolled Al = cathode; dilute H₂SO₄ | [[03 Metals#4.6 Anodisation of aluminium\|T3]] |
 | calorimetry | lid + insulation; thermometer bulb fully in liquid; stir | [[08 Chemical Reactions and Energy#3.1 General formula\|T8]] |
 | rate experiments | measure at fixed time intervals; graph; tangent | [[09 Rate of Reaction#2. Measuring the rate — the standard experiments\|T9]] |
